@@ -1094,43 +1094,48 @@ async function toggleSpeaker() {
 }
 
 // Feature 2: Flip Camera - Switch between front and back camera
+// Feature 2: Flip Camera - Fixed & Robust Version
 async function flipCamera() {
-  if (!localStream || !peerConnection) return;
-  
+  if (!localStream || !peerConnection) {
+    showToast("Call not active");
+    return;
+  }
+
   // Toggle facing mode
   currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-  
+
   try {
-    // Get new video stream with opposite camera
+    // 1. Stop and remove old video track to release camera completely
+    const oldVideoTrack = localStream.getVideoTracks()[0];
+    if (oldVideoTrack) {
+      oldVideoTrack.stop();
+      localStream.removeTrack(oldVideoTrack);
+    }
+
+    // 2. Get new camera stream
     const newStream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: currentFacingMode },
-      audio: false // Don't request audio again
+      audio: false
     });
     
     const newVideoTrack = newStream.getVideoTracks()[0];
     
-    // Replace track in peer connection
+    // 3. Replace track in WebRTC peer connection
     const sender = peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
     if (sender) {
       await sender.replaceTrack(newVideoTrack);
     }
     
-    // Update local video preview
-    document.getElementById('localVideo').srcObject = newStream;
+    // 4. Add new video track back to localStream
+    localStream.addTrack(newVideoTrack);
     
-    // Stop old video track
-    const oldVideoTrack = localStream.getVideoTracks()[0];
-    if (oldVideoTrack) oldVideoTrack.stop();
-    
-    // Update localStream to keep audio + new video
-    const audioTrack = localStream.getAudioTracks()[0];
-    localStream = new MediaStream([audioTrack, newVideoTrack]);
+    // 5. Update local video preview
+    document.getElementById('localVideo').srcObject = localStream;
     
     showToast(currentFacingMode === 'user' ? '📷 Front Camera' : '📷 Back Camera');
   } catch (err) {
     console.error('Flip camera failed:', err);
-    showToast('Camera flip failed');
-    // Revert facing mode
+    showToast('Flip failed: ' + err.message);
     currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
   }
 }
