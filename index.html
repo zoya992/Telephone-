@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Private Chat</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; height: 100dvh; font-family: system-ui, sans-serif; background: #0b1416; color: #e7f0ef; }
+  button, input { font: inherit; border: 0; border-radius: 22px; padding: 10px 16px; }
+  button { background: #0f766e; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .4; }
+  button.plain { background: #1d2c2f; }
+  button.red { background: #c0392b; }
+  input { background: #1d2c2f; color: #fff; min-width: 0; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #12332f; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .screen { display: flex; flex-direction: column; height: 100%; max-width: 640px; margin: auto; }
+  .row { display: flex; gap: 8px; padding: 8px 16px; flex-wrap: wrap; }
+  .row input { flex: 1; }
+  #status { padding: 6px 16px; font-size: 13px; color: #f5c451; }
+  #contacts { flex: 1; overflow-y: auto; }
+  .contact { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid #1d2c2f; }
+  .contact .open { flex: 1; text-align: left; background: none; padding: 6px 0; overflow: hidden; }
+  .contact small { display: block; color: #8aa5a2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hint { padding: 24px 16px; color: #8aa5a2; text-align: center; }
+  #messages { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .bubble { max-width: 80%; padding: 8px 12px; border-radius: 16px; background: #1d2c2f; align-self: flex-start; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bubble.me { align-self: flex-end; background: #0f766e; }
+  .bubble time { display: block; font-size: 11px; opacity: .65; text-align: right; }
+  .overlay { position: fixed; inset: 0; z-index: 5; background: #000; }
+  #remoteVideo { width: 100%; height: 100%; object-fit: contain; }
+  #localVideo { position: absolute; top: 56px; right: 12px; width: 28%; max-width: 180px; border-radius: 12px; }
+  #callInfo { position: absolute; top: 12px; left: 0; right: 0; text-align: center; text-shadow: 0 0 6px #000; }
+  #callButtons { position: absolute; bottom: 24px; left: 0; right: 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 12px; }
+  .modal { position: fixed; inset: 0; z-index: 10; background: #000c; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .box { background: #14272a; border-radius: 18px; padding: 18px; width: 100%; max-width: 360px; text-align: center; max-height: 100%; overflow-y: auto; }
+  .box p { white-space: pre-line; overflow-wrap: anywhere; }
+  #qrCode { background: #fff; padding: 14px; display: inline-block; border-radius: 8px; }
+  #qrCode img, #qrCode canvas { max-width: 100%; }
+  #scanVideo { width: 100%; border-radius: 12px; background: #000; }
+</style>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header><h1>Private Chat</h1><button id="installBtn" hidden>Install</button></header>
+    <div id="status">Shuru ho raha hai...</div>
+    <div class="row">
+      <button id="myQrBtn">Mera QR</button>
+      <button id="scanBtn">QR scan</button>
+      <button id="copyBtn" class="plain">ID copy</button>
+    </div>
+    <div class="row">
+      <input id="friendId" placeholder="Dost ki ID" autocomplete="off" autocapitalize="off">
+      <button id="addBtn">Add</button>
+    </div>
+    <div id="contacts"></div>
+  </main>
+
+  <section id="chat" class="screen" hidden>
+    <header>
+      <button id="backBtn" class="plain" aria-label="Wapas">←</button>
+      <h1 id="chatName"></h1>
+      <button id="audioBtn" aria-label="Audio call">📞</button>
+      <button id="videoBtn" aria-label="Video call">🎥</button>
+    </header>
+    <div id="chatStatus" class="row"></div>
+    <div id="messages"></div>
+    <div class="row">
+      <input id="msg" placeholder="Message likhein" maxlength="4000" autocomplete="off">
+      <button id="sendBtn">Bhejein</button>
+    </div>
+  </section>
+
+  <div id="callScreen" class="overlay" hidden>
+    <video id="remoteVideo" autoplay playsinline muted></video>
+    <video id="localVideo" autoplay playsinline muted></video>
+    <div id="callInfo"></div>
+    <div id="callButtons">
+      <button id="muteBtn" class="plain">Mic band</button>
+      <button id="soundBtn" class="plain">Awaaz band</button>
+      <button id="camBtn" class="plain">Camera band</button>
+      <button id="switchBtn" class="plain">Camera badlein</button>
+      <select id="outputSelect" hidden></select>
+      <button id="endBtn" class="red">Call kaatein</button>
+    </div>
+  </div>
+
+  <div id="askBox" class="modal" hidden>
+    <div class="box"><p id="askText"></p><button id="yesBtn">Haan</button> <button id="noBtn" class="red">Nahi</button></div>
+  </div>
+
+  <div id="qrBox" class="modal" hidden>
+    <div class="box">
+      <div id="qrCode"></div>
+      <video id="scanVideo" playsinline muted hidden></video>
+      <p id="qrText"></p>
+      <button id="closeQrBtn">Band karein</button>
+    </div>
+  </div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
