@@ -62,10 +62,10 @@ footer{text-align:center;color:#72819d;font-size:10px;padding:24px 0}
 .call-info{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,0.8)}
 .call-info h2{margin:0 0 8px;font-size:24px;font-weight:700}
 .call-info small{color:#cbd5e1;font-size:14px;letter-spacing:1px}
-.call-controls{position:relative;z-index:2;display:flex;justify-content:center;gap:30px}
-.call-btn{width:64px;height:64px;border-radius:50%;border:0;font-size:26px;display:grid;place-items:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.call-controls{position:relative;z-index:2;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.call-btn{width:56px;height:56px;border-radius:50%;border:0;font-size:22px;display:grid;place-items:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
 .call-btn:active{transform:scale(0.9)}
-.btn-end{background:#ef4444}.btn-mute{background:#334155}.btn-accept{background:#10b981}
+.btn-end{background:#ef4444}.btn-mute{background:#334155}.btn-accept{background:#10b981}.btn-flip{background:#334155}
 .requests-section{margin-bottom:16px}
 .requests-header{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid #ffffff12;margin-bottom:8px}
 .requests-header strong{color:var(--warn);font-size:13px;letter-spacing:.05em}
@@ -256,6 +256,7 @@ body.light-theme .request-item{background:#fff7ed;border-color:#fed7aa}
   </div>
   <div class="call-controls" id="callControlsActive">
     <button class="call-btn btn-mute" onclick="toggleMute()">🎤</button>
+    <button class="call-btn btn-flip" id="flipBtn" onclick="flipCamera()" style="display:none" title="Flip Camera">🔄</button>
     <button class="call-btn btn-end" onclick="endCall()">📞</button>
   </div>
 </div>
@@ -385,8 +386,6 @@ loadSentCache();
 
 let unreadMessages = {};
 
-function isBlocked(id) { return JSON.parse(localStorage.getItem('zoyra_blocked') || '[]').includes(id); }
-
 function arrayBufferToBase64(buffer) { let binary = ''; const bytes = new Uint8Array(buffer); for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]); return window.btoa(binary); }
 function base64ToArrayBuffer(base64) { const binary_string = window.atob(base64); const bytes = new Uint8Array(binary_string.length); for (let i = 0; i < binary_string.length; i++) bytes[i] = binary_string.charCodeAt(i); return bytes.buffer; }
 
@@ -444,8 +443,11 @@ async function deriveKeyFromWords(words) {
 }
 
 function generateRandomWords(count) {
-  const r = window.crypto.getRandomValues(new Uint32Array(count));
-  return Array.from(r, n => WORDLIST[n % WORDLIST.length]);
+  const words = [];
+  for(let i=0; i<count; i++) {
+    words.push(WORDLIST[Math.floor(Math.random() * 256)]);
+  }
+  return words;
 }
 
 async function generateBackup(wordCount) {
@@ -544,7 +546,7 @@ window.resetKeys = async function() {
     return;
   }
   
-  if(!confirm('Reset encryption keys? You will get a new ZOYRA ID. Old messages may not decrypt. Your backup will also be deleted.')) return;
+  if(!confirm('Reset encryption keys? Old messages may not decrypt. Your backup will also be deleted.')) return;
   const myId = localStorage.getItem('zoyra_preview_id');
   if(myId) db.collection('users').doc(myId).update({ encryptedBackup: firebase.firestore.FieldValue.delete() }).catch(()=>{});
   
@@ -560,10 +562,8 @@ window.resetKeys = async function() {
   localStorage.setItem('zoyra_reset_count', resetCount.toString());
   
   encStatus.textContent = "Resetting..."; 
-  initId();
   await generateAndSaveKeys(); 
   showToast('Keys reset successfully (' + resetCount + '/2 free resets used)');
-  setTimeout(() => location.reload(), 1500);
 };
 
 async function uploadPublicKey() {
@@ -581,23 +581,8 @@ async function getPrivateKey() { const jwk = JSON.parse(localStorage.getItem('zo
 async function getPublicKeyFromDB(targetId, maxRetries = 5) {
   for (let i = 0; i < maxRetries; i++) { try { const doc = await db.collection('users').doc(targetId).get(); if (doc.exists && doc.data().publicKey) { const jwk = doc.data().publicKey; return await window.crypto.subtle.importKey("jwk", jwk, { name: "RSA-OAEP", hash: "SHA-256" }, true, ["encrypt"]); } } catch (e) { console.error(`Retry ${i+1} failed:`, e); } await new Promise(resolve => setTimeout(resolve, 1500)); } return null;
 }
-// Message AES-GCM se encrypt hota hai, aur AES key RSA se
-async function encryptMessage(text, publicKey) {
-  const aes = await window.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
-  const iv = window.crypto.getRandomValues(new Uint8Array(12));
-  const data = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(text));
-  const raw = await window.crypto.subtle.exportKey('raw', aes);
-  const key = await window.crypto.subtle.encrypt({ name: 'RSA-OAEP' }, publicKey, raw);
-  return JSON.stringify({ k: arrayBufferToBase64(key), iv: arrayBufferToBase64(iv), d: arrayBufferToBase64(data) });
-}
-async function decryptMessage(cipher, privateKey) {
-  const rsa = c => window.crypto.subtle.decrypt({ name: 'RSA-OAEP' }, privateKey, base64ToArrayBuffer(c));
-  if (!cipher.startsWith('{')) return new TextDecoder().decode(await rsa(cipher)); // purane message
-  const p = JSON.parse(cipher);
-  const aes = await window.crypto.subtle.importKey('raw', await rsa(p.k), 'AES-GCM', false, ['decrypt']);
-  const data = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64ToArrayBuffer(p.iv) }, aes, base64ToArrayBuffer(p.d));
-  return new TextDecoder().decode(data);
-}
+async function encryptMessage(text, publicKey) { const encoded = new TextEncoder().encode(text); const encrypted = await window.crypto.subtle.encrypt({ name: "RSA-OAEP" }, publicKey, encoded); return arrayBufferToBase64(encrypted); }
+async function decryptMessage(base64Cipher, privateKey) { const cipherBuffer = base64ToArrayBuffer(base64Cipher); const decrypted = await window.crypto.subtle.decrypt({ name: "RSA-OAEP" }, privateKey, cipherBuffer); return new TextDecoder().decode(decrypted); }
 
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function makeId(){ const a=new Uint32Array(12); if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for(let i=0;i<a.length;i++) a[i]=Math.random()*4294967296; let s=''; for(let i=0;i<12;i++){ s+=alphabet[a[i]%alphabet.length]; if(i%4===3&&i!==11)s+='-'; } return 'ZY-'+s; }
@@ -773,7 +758,6 @@ function listenForInbox() {
       const data = doc.data();
       const reqId = doc.id;
       const senderId = data.senderId;
-      if (isBlocked(senderId)) { doc.ref.delete().catch(e => console.error(e)); return; }
       
       const isSavedContact = contacts.some(c => c.id === senderId);
       
@@ -959,7 +943,7 @@ function listenForStatus() { if(unsubscribeStatus) unsubscribeStatus(); unsubscr
 function listenForTyping() {
   if(unsubscribeTyping) unsubscribeTyping(); const myId = localStorage.getItem('zoyra_preview_id'); const chatId = getChatId(myId, activeChatId);
   const typingRef = db.collection('chats').doc(chatId).collection('typing').doc(activeChatId);
-  unsubscribeTyping = typingRef.onSnapshot(doc => { if(doc.exists && doc.data().isTyping && !isBlocked(doc.id)) { document.getElementById('typingIndicator').style.display='block'; } else { document.getElementById('typingIndicator').style.display='none'; } });
+  unsubscribeTyping = typingRef.onSnapshot(doc => { if(doc.exists && doc.data().isTyping) { document.getElementById('typingIndicator').style.display='block'; } else { document.getElementById('typingIndicator').style.display='none'; } });
 }
 let typingTimeout;
 document.getElementById('messageInput').addEventListener('input', () => {
@@ -975,10 +959,10 @@ async function renderMessages(){
   const q = db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp','asc'); const myPrivateKey = await getPrivateKey();
   unsubscribeMessages = q.onSnapshot(async (snapshot)=>{
     box.replaceChildren(); if(snapshot.empty){ const empty=document.createElement('div');empty.className='empty';empty.textContent='No messages yet. Say hi! 👋';box.appendChild(empty); lastMsgCount = 0; return; }
-    if(!snapshot.empty && snapshot.size > lastMsgCount && lastMsgCount !== 0) { const lastDoc = snapshot.docs[snapshot.docs.length - 1]; const lastSender = lastDoc.data().senderId; if(lastSender !== myId && !isBlocked(lastSender)) playNotificationSound(); }
+    if(!snapshot.empty && snapshot.size > lastMsgCount && lastMsgCount !== 0) { const lastDoc = snapshot.docs[snapshot.docs.length - 1]; if(lastDoc.data().senderId !== myId) playNotificationSound(); }
     lastMsgCount = snapshot.size;
     for (const doc of snapshot.docs) {
-      const m = doc.data(); if (isBlocked(m.senderId)) continue; const msgId = doc.id; const isMine = m.senderId === myId; const msg = document.createElement('div'); msg.className = 'msg ' + (isMine ? 'mine' : 'theirs'); const body = document.createElement('div');
+      const m = doc.data(); const msgId = doc.id; const isMine = m.senderId === myId; const msg = document.createElement('div'); msg.className = 'msg ' + (isMine ? 'mine' : 'theirs'); const body = document.createElement('div');
       if (isMine && sentMessagesCache[msgId]) { body.textContent = sentMessagesCache[msgId]; } else if (m.isEncrypted && m.text) { try { const decryptedText = await decryptMessage(m.text, myPrivateKey); body.textContent = decryptedText; } catch (err) { body.textContent = '[Decryption Failed]'; } } else { body.textContent = '[Blocked: Unencrypted]'; }
       msg.appendChild(body); 
       const meta=document.createElement('div');meta.className='msg-meta'; 
@@ -1040,6 +1024,50 @@ let callListener = null; let callTimerInterval; let callStartTime = 0; let curre
 let pendingIncomingCall = null;
 let callPollingInterval = null;
 
+// ===== NEW: FLIP CAMERA FEATURE =====
+let currentFacingMode = 'user'; // 'user' = front, 'environment' = back
+
+async function flipCamera() {
+  if (!localStream || !peerConnection) return;
+  
+  // Toggle facing mode
+  currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+  
+  try {
+    // Get new video stream with opposite camera
+    const newStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: currentFacingMode },
+      audio: false // Don't request audio again
+    });
+    
+    const newVideoTrack = newStream.getVideoTracks()[0];
+    
+    // Replace track in peer connection
+    const sender = peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+    if (sender) {
+      await sender.replaceTrack(newVideoTrack);
+    }
+    
+    // Update local video preview
+    document.getElementById('localVideo').srcObject = newStream;
+    
+    // Stop old video track
+    const oldVideoTrack = localStream.getVideoTracks()[0];
+    if (oldVideoTrack) oldVideoTrack.stop();
+    
+    // Update localStream to keep audio + new video
+    const audioTrack = localStream.getAudioTracks()[0];
+    localStream = new MediaStream([audioTrack, newVideoTrack]);
+    
+    showToast(currentFacingMode === 'user' ? 'Front Camera' : 'Back Camera');
+  } catch (err) {
+    console.error('Flip camera failed:', err);
+    showToast('Camera flip failed');
+    // Revert facing mode
+    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+  }
+}
+
 async function startCall(type = 'video') {
   if (!activeChatId) return; 
   const myId = localStorage.getItem('zoyra_preview_id'); 
@@ -1047,14 +1075,14 @@ async function startCall(type = 'video') {
   const contact = readContacts().find(c=>c.id===activeChatId); 
   document.getElementById('callAvatar').textContent = (contact?.name || activeChatId).slice(0,1).toUpperCase();
   currentCallType = type;
+  currentFacingMode = 'user'; // Reset to front camera
   
   try {
     showToast(`Requesting ${type === 'audio' ? 'Microphone' : 'Camera & Mic'}...`); 
-    localStream = await navigator.mediaDevices.getUserMedia(type === 'audio' ? { audio: true } : { video: true, audio: true });
+    localStream = await navigator.mediaDevices.getUserMedia(type === 'audio' ? { audio: true } : { video: { facingMode: 'user' }, audio: true });
     
-    // FIX 1: Audio call में video box छुपाएं
     document.getElementById('localVideo').style.display = type === 'audio' ? 'none' : 'block';
-    
+    document.getElementById('flipBtn').style.display = type === 'audio' ? 'none' : 'grid'; // Show flip button only for video
     document.getElementById('localVideo').srcObject = localStream; 
     document.getElementById('callOverlay').style.display = 'flex';
     document.getElementById('callControlsIncoming').style.display = 'none';
@@ -1147,7 +1175,6 @@ function listenForIncomingCalls() {
 }
 
 function handleIncomingCall(chatId, callData) {
-  if (isBlocked(callData.caller)) return;
   if (pendingIncomingCall) return;
   
   const callerId = callData.caller;
@@ -1182,6 +1209,7 @@ function acceptIncomingCall() {
   
   activeChatId = callerId;
   currentCallType = callType;
+  currentFacingMode = 'user'; // Reset to front camera
   
   document.getElementById('callControlsIncoming').style.display = 'none';
   document.getElementById('callControlsActive').style.display = 'flex';
@@ -1189,12 +1217,12 @@ function acceptIncomingCall() {
   callStartTime = Date.now();
   startCallTimer();
   
-  navigator.mediaDevices.getUserMedia(callType === 'audio' ? { audio: true } : { video: true, audio: true })
+  navigator.mediaDevices.getUserMedia(callType === 'audio' ? { audio: true } : { video: { facingMode: 'user' }, audio: true })
     .then(stream => {
       localStream = stream;
       
-      // FIX 1: Audio call में video box छुपाएं
       document.getElementById('localVideo').style.display = callType === 'audio' ? 'none' : 'block';
+      document.getElementById('flipBtn').style.display = callType === 'audio' ? 'none' : 'grid'; // Show flip button only for video
       document.getElementById('localVideo').srcObject = localStream;
       
       peerConnection = new RTCPeerConnection(servers);
@@ -1293,11 +1321,12 @@ function endCallUI() {
   document.getElementById('callOverlay').style.display = 'none'; 
   document.getElementById('remoteVideo').srcObject = null; 
   document.getElementById('localVideo').srcObject = null; 
-  // FIX 1: Call खत्म होने पर video box छुपाएं
   document.getElementById('localVideo').style.display = 'none';
+  document.getElementById('flipBtn').style.display = 'none'; // Hide flip button
   document.getElementById('callTimer').textContent = '00:00'; 
   peerConnection = null; 
   localStream = null; 
+  currentFacingMode = 'user'; // Reset
   showToast('Call Ended'); 
 }
 
@@ -1312,7 +1341,7 @@ async function saveCallHistory(userId, callType, callStatus, duration, contactId
 }
 
 let selectedCallHistory = null;
-let selectedCallDocId = null; // FIX 2: Delete के लिए doc ID
+let selectedCallDocId = null;
 
 function renderCallHistory() {
   const list = document.getElementById('callHistoryList');
@@ -1356,7 +1385,7 @@ function renderCallHistory() {
 }
 
 function showCallActionMenu(docId, contactId, contactName, callType) {
-  selectedCallDocId = docId; // FIX 2: Doc ID save करें
+  selectedCallDocId = docId;
   selectedCallHistory = { contactId, contactName, callType };
   document.getElementById('callActionTitle').textContent = contactName || contactId;
   document.getElementById('callActionSubtitle').textContent = contactId;
@@ -1404,7 +1433,6 @@ function viewContactFromHistory() {
   showToast(`Contact: ${selectedCallHistory.contactName || 'Unknown'}\nID: ${selectedCallHistory.contactId}`);
 }
 
-// FIX 2: Call record remove करने का function
 function removeCallRecord() {
   if (!selectedCallDocId) { closeModal('callActionModal'); return; }
   if (!confirm('Delete this call record from history?')) return;
