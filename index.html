@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" id="themeColorMeta">
+<meta name="theme-color" content="#17212b" id="themeColorMeta">
 <title>ZOYRA — Private conversations</title>
 <style>
-:root{--tg-blue:#0088cc;--tg-blue-hover:#006fa8;--bg:#ffffff;--page-bg:#f0f2f5;--surface:#ffffff;--surface-2:#f4f4f5;--text:#000000;--text-muted:#707579;--border:#e4e4e5;--danger:#e53935;--success:#4caf50;--warn:#ff9800;--shadow:0 1px 2px rgba(0,0,0,0.08);--shadow-lg:0 2px 8px rgba(0,0,0,0.12);--chip-blue:#3390ec;--chip-orange:#f2994a;--chip-green:#27ae60;--chip-red:#eb5757;--chip-purple:#9b51e0;--chip-pink:#e84393;--chip-cyan:#00bcd4}
-html[data-theme="dark"]{--bg:#17212b;--page-bg:#0e1621;--surface:#17212b;--surface-2:#202b36;--text:#ffffff;--text-muted:#7a8b99;--border:#2b3e50;--shadow:0 1px 2px rgba(0,0,0,0.3);--shadow-lg:0 2px 8px rgba(0,0,0,0.5)}
+:root{--tg-blue:#2b5278;--tg-blue-hover:#3a6d9e;--tg-accent:#64b5ef;--bg:#17212b;--page-bg:#0e1621;--surface:#17212b;--surface-2:#202b36;--surface-3:#242f3d;--text:#ffffff;--text-muted:#7a8b99;--text-secondary:#6c7883;--border:#101921;--shadow:0 1px 2px rgba(0,0,0,0.3);--shadow-lg:0 2px 8px rgba(0,0,0,0.5);--chip-blue:#2b5278;--chip-green:#2b5278;--chip-orange:#2b5278;--chip-red:#2b5278;--chip-purple:#2b5278;--chip-pink:#2b5278;--chip-cyan:#2b5278;--danger:#e53935;--success:#4caf50;--warn:#ff9800}
+html[data-theme="light"]{--bg:#ffffff;--page-bg:#f0f2f5;--surface:#ffffff;--surface-2:#f4f4f5;--surface-3:#e8eaed;--text:#000000;--text-muted:#707579;--text-secondary:#a0a0a0;--border:#e4e4e5;--shadow:0 1px 2px rgba(0,0,0,0.08);--shadow-lg:0 2px 8px rgba(0,0,0,0.12);--tg-blue:#0088cc;--tg-blue-hover:#006fa8;--tg-accent:#3390ec;--chip-blue:#3390ec;--chip-green:#27ae60;--chip-orange:#f2994a;--chip-red:#eb5757;--chip-purple:#9b51e0;--chip-pink:#e84393;--chip-cyan:#00bcd4;--danger:#e53935;--success:#4caf50;--warn:#ff9800}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--page-bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;transition:background 0.3s,color 0.3s}
 button,input,textarea{font:inherit}button{cursor:pointer;border:none;background:none;color:inherit}
 .app{max-width:600px;margin:auto;min-height:100vh;padding:0 0 90px}
-header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+header{background:var(--surface);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--tg-blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--tg-accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
 .screen{display:none;animation:fadeIn 0.2s}.screen.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.search-bar{background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--border)}
-.search-input{width:100%;padding:10px 14px 10px 40px;background:var(--surface-2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:14px;outline:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23707579' stroke-width='2'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>");background-repeat:no-repeat;background-position:12px center}
-.search-input:focus{border-color:var(--tg-blue)}
-.section-title{font-size:13px;font-weight:700;color:var(--tg-blue);text-transform:uppercase;letter-spacing:0.5px;padding:16px 16px 8px}
+.search-bar{background:var(--surface);padding:10px 16px;border-bottom:1px solid var(--border)}
+.search-input{width:100%;padding:10px 14px 10px 40px;background:var(--surface-2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:14px;outline:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a8b99' stroke-width='2'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>");background-repeat:no-repeat;background-position:12px center}
+.search-input:focus{border-color:var(--tg-accent)}
+.section-title{font-size:13px;font-weight:700;color:var(--tg-accent);text-transform:uppercase;letter-spacing:0.5px;padding:16px 16px 8px}
 .card{background:var(--surface);border-radius:12px;margin:12px 16px;padding:16px;box-shadow:var(--shadow)}
 .card-flat{background:var(--surface);border-radius:12px;margin:8px 16px;overflow:hidden;box-shadow:var(--shadow)}
 .profile-hero{background:var(--surface);padding:24px 16px;text-align:center;border-radius:0 0 20px 20px;margin-bottom:12px}
@@ -28,14 +28,14 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .profile-name-large{font-size:22px;font-weight:700;margin-bottom:4px}
 .profile-status{font-size:13px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;gap:6px}
 .profile-status .dot{width:7px;height:7px;background:var(--success);border-radius:50%}
-.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px;margin-bottom:12px}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px;margin-bottom:12px}
 .quick-btn{background:var(--surface);border-radius:12px;padding:14px 8px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text)}
 .quick-btn .qicon{font-size:22px}
 .quick-btn:hover{background:var(--surface-2)}
 .info-card{background:var(--surface);border-radius:12px;margin:0 16px 12px;padding:14px 16px;box-shadow:var(--shadow)}
 .info-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
 .info-value{font-size:16px;font-weight:600;font-family:monospace;margin:6px 0 10px;word-break:break-all}
-.info-btn{width:100%;padding:10px;background:var(--tg-blue);color:#fff;border-radius:8px;font-weight:600;font-size:14px}
+.info-btn{width:100%;padding:10px;background:var(--tg-accent);color:#fff;border-radius:8px;font-weight:600;font-size:14px}
 .info-btn:hover{background:var(--tg-blue-hover)}
 .settings-list{background:var(--surface);border-radius:12px;margin:0 16px 12px;overflow:hidden;box-shadow:var(--shadow)}
 .settings-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer}
@@ -54,11 +54,11 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .settings-info small{display:block;color:var(--text-muted);font-size:13px;margin-top:2px}
 .theme-selector{display:flex;gap:8px;padding:12px 16px;background:var(--surface);border-radius:12px;margin:0 16px 12px;box-shadow:var(--shadow)}
 .theme-selector button{flex:1;padding:10px;border-radius:8px;font-weight:600;font-size:13px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-.theme-selector button.active{background:var(--tg-blue);color:#fff;border-color:var(--tg-blue)}
-.chat-item{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
+.theme-selector button.active{background:var(--tg-accent);color:#fff;border-color:var(--tg-accent)}
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
 .chat-item:hover{background:var(--surface-2)}
 .chat-item:last-child{border-bottom:none}
-.chat-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;flex-shrink:0}
+.chat-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;flex-shrink:0}
 .chat-avatar.r0{background:#e17076}
 .chat-avatar.r1{background:#7bc862}
 .chat-avatar.r2{background:#65aadd}
@@ -66,75 +66,75 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .chat-avatar.r4{background:#f2994a}
 .chat-avatar.r5{background:#9b51e0}
 .chat-main{flex:1;min-width:0}
-.chat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
-.chat-name{font-weight:600;font-size:15px}
-.chat-time{font-size:12px;color:var(--text-muted)}
-.chat-preview{font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;align-items:center}
-.chat-badge{background:var(--tg-blue);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;min-width:22px;text-align:center}
-.contact-item{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.chat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.chat-name{font-weight:600;font-size:16px;color:var(--text)}
+.chat-time{font-size:12px;color:var(--text-secondary)}
+.chat-preview{font-size:14px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-badge{background:var(--tg-accent);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;min-width:22px;text-align:center;flex-shrink:0}
+.contact-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer;user-select:none;-webkit-user-select:none}
+.contact-item:active{background:var(--surface-2)}
 .contact-item:last-child{border-bottom:none}
 .contact-main{flex:1;min-width:0}
 .contact-name{font-weight:600;font-size:15px}
 .contact-id{font-size:12px;color:var(--text-muted);font-family:monospace}
-.contact-remove{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--danger);border:1px solid var(--danger)}
-.call-item{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
+.call-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
 .call-item:hover{background:var(--surface-2)}
 .call-main{flex:1;min-width:0}
 .call-name{font-weight:600;font-size:15px}
 .call-details{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px}
 .call-icon-arrow{font-size:18px}
 .call-icon-arrow.incoming{color:var(--success)}
-.call-icon-arrow.outgoing{color:var(--tg-blue)}
+.call-icon-arrow.outgoing{color:var(--tg-accent)}
 .call-icon-arrow.missed{color:var(--danger)}
 .empty{text-align:center;padding:40px 20px;color:var(--text-muted)}
 .empty .symbol{font-size:48px;margin-bottom:10px}
-.btn{background:var(--tg-blue);color:#fff;padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:0.2s}
+.btn{background:var(--tg-accent);color:#fff;padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:0.2s}
 .btn:hover{background:var(--tg-blue-hover)}
 .btn:active{transform:scale(0.97)}
 .btn.full{width:100%}
 .btn.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-.btn.ghost{background:transparent;color:var(--tg-blue);border:1px solid var(--border)}
+.btn.ghost{background:transparent;color:var(--tg-accent);border:1px solid var(--border)}
 .btn.danger{background:var(--danger)}
 .chat-room{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--page-bg);z-index:200;display:none;flex-direction:column}
 .chat-room.active{display:flex}
-.chat-room-header{background:var(--bg);padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.chat-room-header{background:var(--surface);padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
 .chat-room-header .back-btn{font-size:22px;padding:6px}
-.chat-room-header .mini-avatar{width:36px;height:36px;border-radius:50%;background:var(--tg-blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chat-room-header .mini-avatar{width:40px;height:40px;border-radius:50%;background:var(--tg-accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
 .chat-room-header .chat-info{flex:1}
-.chat-room-header .chat-info strong{display:block;font-size:15px}
+.chat-room-header .chat-info strong{display:block;font-size:16px}
 .chat-room-header .chat-info small{font-size:12px;color:var(--text-muted)}
 .chat-room-header .action-btns{display:flex;gap:4px}
-.chat-room-header .action-btns button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--text-muted)}
+.chat-room-header .action-btns button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--text-muted)}
 .chat-room-header .action-btns button:hover{background:var(--surface-2)}
-.message-area{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(circle at 20% 50%,rgba(0,136,204,0.03) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(0,136,204,0.03) 0%,transparent 50%)}
-.msg{max-width:75%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.4;position:relative;animation:msgPop 0.2s}
+.message-area{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--page-bg)}
+.msg{max-width:75%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;position:relative;animation:msgPop 0.2s}
 @keyframes msgPop{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
-.msg.mine{background:var(--tg-blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.theirs{background:var(--surface);color:var(--text);align-self:flex-start;border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.mine{background:var(--tg-accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.theirs{background:var(--surface);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
 .msg-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:4px;font-size:11px;opacity:0.8}
 .msg-ticks.read{color:#a8e6cf}
 .msg-del{opacity:0.7;font-size:13px}
-.typing-indicator{align-self:flex-start;background:var(--surface);border:1px solid var(--border);padding:10px 14px;border-radius:14px;display:none}
+.typing-indicator{align-self:flex-start;background:var(--surface);padding:10px 14px;border-radius:18px;display:none}
 .typing-indicator span{display:inline-block;width:6px;height:6px;background:var(--text-muted);border-radius:50%;margin:0 2px;animation:bounce 1.4s infinite}
 .typing-indicator span:nth-child(1){animation-delay:-0.32s}
 .typing-indicator span:nth-child(2){animation-delay:-0.16s}
 @keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
-.chat-input-area{background:var(--bg);padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
-.chat-input-area input{flex:1;padding:10px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:14px;outline:none}
-.chat-input-area input:focus{border-color:var(--tg-blue)}
-.chat-input-area .send-btn{width:42px;height:42px;border-radius:50%;background:var(--tg-blue);color:#fff;display:grid;place-items:center;font-size:18px}
-.fab{position:fixed;bottom:100px;right:20px;width:54px;height:54px;border-radius:50%;background:var(--tg-blue);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,136,204,0.4);z-index:100}
+.chat-input-area{background:var(--surface);padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.chat-input-area input{flex:1;padding:12px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:15px;outline:none}
+.chat-input-area input:focus{border-color:var(--tg-accent)}
+.chat-input-area .send-btn{width:44px;height:44px;border-radius:50%;background:var(--tg-accent);color:#fff;display:grid;place-items:center;font-size:18px}
+.fab{position:fixed;bottom:100px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--tg-accent);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,136,204,0.4);z-index:100}
 .fab:hover{background:var(--tg-blue-hover)}
-.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:6px;display:flex;gap:4px;box-shadow:0 4px 20px rgba(0,0,0,0.15);z-index:100}
+.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:6px;display:flex;gap:4px;box-shadow:0 4px 20px rgba(0,0,0,0.3);z-index:100}
 .bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:22px;color:var(--text-muted);font-size:11px;font-weight:500;position:relative}
 .bottom-nav button span{font-size:20px}
-.bottom-nav button.active{background:var(--tg-blue);color:#fff}
+.bottom-nav button.active{background:var(--tg-accent);color:#fff}
 .bottom-nav button .nav-badge{position:absolute;top:2px;right:6px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:8px;min-width:16px;text-align:center}
 .requests-section{margin:12px 16px}
 .requests-header{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);margin-bottom:8px}
 .requests-header strong{color:var(--warn);font-size:13px}
 .request-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface);border-radius:10px;margin-bottom:8px;border:1px solid var(--border)}
-.request-item .avatar{width:40px;height:40px;border-radius:50%;background:var(--tg-blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.request-item .avatar{width:40px;height:40px;border-radius:50%;background:var(--tg-accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .request-item .req-info{flex:1}
 .request-item .req-info strong{display:block;font-size:14px}
 .request-item .req-info small{font-size:12px;color:var(--text-muted)}
@@ -143,8 +143,8 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .req-accept{background:var(--success);color:#fff}
 .req-block{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
 #callOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,#1a2a3a,#0a1520);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 20px 40px}
-.call-avatar-large{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--tg-blue),#00a8e8);display:grid;place-items:center;font-size:48px;font-weight:700;color:#fff;animation:pulseRing 2s infinite}
-@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(0,136,204,0.7)}70%{box-shadow:0 0 0 25px rgba(0,136,204,0)}100%{box-shadow:0 0 0 0 rgba(0,136,204,0)}}
+.call-avatar-large{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--tg-accent),#00a8e8);display:grid;place-items:center;font-size:48px;font-weight:700;color:#fff;animation:pulseRing 2s infinite}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(100,181,239,0.7)}70%{box-shadow:0 0 0 25px rgba(100,181,239,0)}100%{box-shadow:0 0 0 0 rgba(100,181,239,0)}}
 #remoteVideo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1}
 #localVideo{position:absolute;bottom:120px;right:20px;width:90px;height:130px;object-fit:cover;border-radius:14px;border:2px solid #fff;z-index:2}
 .call-info{text-align:center;color:#fff;position:relative;z-index:2}
@@ -155,7 +155,7 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .call-btn.active-toggle{background:var(--success)}
 .call-btn.btn-end{background:var(--danger)}
 .call-btn.btn-accept{background:var(--success)}
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
 .modal{background:var(--surface);border-radius:16px;padding:22px;max-width:400px;width:100%;box-shadow:var(--shadow-lg)}
 .modal h3{margin-bottom:10px;font-size:18px}
@@ -163,9 +163,9 @@ header{background:var(--bg);padding:12px 16px;display:flex;align-items:center;ju
 .modal .btn{margin-top:8px}
 .field{display:block;color:var(--text-muted);font-size:12px;margin:12px 0 6px;font-weight:600}
 .fieldinput{width:100%;padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none}
-.fieldinput:focus{border-color:var(--tg-blue)}
+.fieldinput:focus{border-color:var(--tg-accent)}
 .recovery-words{background:var(--surface-2);border:1px dashed var(--warn);border-radius:10px;padding:14px;margin-top:10px;font-size:14px;font-weight:600;color:var(--warn);line-height:1.7}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:0.3s;z-index:3000}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--surface-3);color:var(--text);padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:0.3s;z-index:3000;box-shadow:var(--shadow-lg)}
 .toast.show{opacity:1}
 footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 .menu-item{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--border);cursor:pointer}
@@ -176,8 +176,8 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 .menu-item.danger strong{color:var(--danger)}
 .profile-display{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--surface-2);border-radius:10px;margin-top:10px}
 .profile-name{font-size:17px;font-weight:600}
-.edit-btn{border:1px solid var(--tg-blue);color:var(--tg-blue);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600}
-.edit-btn:hover{background:var(--tg-blue);color:#fff}
+.edit-btn{border:1px solid var(--tg-accent);color:var(--tg-accent);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600}
+.edit-btn:hover{background:var(--tg-accent);color:#fff}
 .trust-text{text-align:center;padding:16px;color:var(--text-muted);font-size:13px;line-height:1.6}
 .trust-text .icon{font-size:24px;margin-bottom:8px}
 @media(min-width:560px){.app{border:1px solid var(--border);border-radius:0;min-height:100vh}.bottom-nav{max-width:500px}}
@@ -192,10 +192,11 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 <div class="profile-status"><span class="dot"></span> E2EE SECURE · Quantum Link Active</div>
 </div>
 <div class="quick-actions">
-<button class="quick-btn" onclick="document.getElementById('profilePicInput').click()"><span class="qicon">📷</span>Set Photo</button>
+<button class="quick-btn" onclick="document.getElementById('profilePicInput').click()"><span class="qicon">📷</span>Photo</button>
 <input type="file" id="profilePicInput" accept="image/*" style="display:none" onchange="handleProfilePicUpload(event)">
-<button class="quick-btn" onclick="editProfile()"><span class="qicon">✏️</span>Edit Info</button>
+<button class="quick-btn" onclick="editProfile()"><span class="qicon">✏️</span>Edit</button>
 <button class="quick-btn" onclick="go('settings',document.querySelector('[data-screen=settings]'))"><span class="qicon">⚙️</span>Settings</button>
+<button class="quick-btn" onclick="go('profile',document.querySelector('[data-screen=profile]'))"><span class="qicon">📞</span>Calls</button>
 </div>
 <div class="info-card">
 <div class="info-label">YOUR ZOYRA ID</div>
@@ -206,7 +207,7 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 <div class="info-label" style="color:var(--success)">🔒 ENCRYPTION STATUS</div>
 <div style="margin-top:6px;font-weight:600;color:var(--success)" id="encStatus">Generating Keys...</div>
 </div>
-<div id="recoveryWarning" style="display:none;margin:12px 16px;padding:12px;background:#fff3cd;border:1px solid var(--warn);border-radius:10px;font-size:12px;color:var(--warn)">⚠️ <strong>Important:</strong> Create your Recovery Code from Settings!</div>
+<div id="recoveryWarning" style="display:none;margin:12px 16px;padding:12px;background:#3d2817;border:1px solid var(--warn);border-radius:10px;font-size:12px;color:var(--warn)">⚠️ <strong>Important:</strong> Create your Recovery Code from Settings!</div>
 <div class="card">
 <h2 style="font-size:16px;margin-bottom:8px">How to chat</h2>
 <p style="color:var(--text-muted);font-size:13px;line-height:1.6">1. Share your ZOYRA ID with a friend<br>2. Get their ZOYRA ID<br>3. Go to Chats → Start conversation</p>
@@ -260,6 +261,7 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 </div>
 <div class="section-title">Sorted by last seen time</div>
 <div id="contactList" class="card-flat"></div>
+<div style="padding:12px 16px;color:var(--text-muted);font-size:12px;text-align:center">💡 Long press on a contact to delete</div>
 </section>
 <section id="settings" class="screen">
 <div class="section-title">🎨 APPEARANCE</div>
@@ -285,14 +287,16 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 <div class="profile-status"><span class="dot"></span> online</div>
 </div>
 <div class="quick-actions">
-<button class="quick-btn" onclick="document.getElementById('profilePicInput2').click()"><span class="qicon">📷</span>Set Photo</button>
+<button class="quick-btn" onclick="document.getElementById('profilePicInput2').click()"><span class="qicon">📷</span>Photo</button>
 <input type="file" id="profilePicInput2" accept="image/*" style="display:none" onchange="handleProfilePicUpload(event)">
-<button class="quick-btn" onclick="editProfile()"><span class="qicon">✏️</span>Edit Info</button>
+<button class="quick-btn" onclick="editProfile()"><span class="qicon">✏️</span>Edit</button>
 <button class="quick-btn" onclick="go('settings',document.querySelector('[data-screen=settings]'))"><span class="qicon">⚙️</span>Settings</button>
+<button class="quick-btn" onclick="go('calls',document.querySelector('[data-screen=profile]'))"><span class="qicon">📞</span>Calls</button>
 </div>
 <div class="info-card">
-<div class="info-value" id="profilePhone" style="font-size:15px">+966 59 8018179</div>
-<div class="info-label">Mobile</div>
+<div class="info-label">YOUR ZOYRA ID</div>
+<div class="info-value" id="profileIdDisplay">ZY-XXXX-XXXX-XXXX</div>
+<button class="info-btn" onclick="copyId()">Copy ID</button>
 </div>
 <div class="section-title">📞 RECENT CALLS</div>
 <div id="callHistoryList" class="card-flat"></div>
@@ -307,7 +311,7 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 <nav class="bottom-nav">
 <button class="active" data-screen="chats" onclick="go('chats',this)"><span>💬</span>Chats<span id="navBadge" class="nav-badge" style="display:none">0</span></button>
 <button data-screen="contacts" onclick="go('contacts',this)"><span>👥</span>Contacts</button>
-<button data-screen="settings" onclick="go('settings',this)"><span>⚙️</span>Settings</button>
+<button data-screen="profile" onclick="go('profile',this)"><span>📞</span>Calls</button>
 <button data-screen="profile" onclick="go('profile',this)"><span>👤</span>Profile</button>
 </nav>
 <div id="toast" class="toast"></div>
@@ -390,6 +394,16 @@ footer{text-align:center;color:var(--text-muted);font-size:11px;padding:20px 0}
 <div class="menu-item" onclick="closeModal('callActionModal')"><div class="ico">✕</div><div><strong>Cancel</strong></div></div>
 </div>
 </div>
+<div class="modal-overlay" id="contactDeleteModal">
+<div class="modal">
+<h3 id="contactDeleteTitle">Delete Contact?</h3>
+<p id="contactDeleteText">This will remove the contact from your list.</p>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn secondary" style="flex:1" onclick="closeModal('contactDeleteModal')">Cancel</button>
+<button class="btn danger" style="flex:1" onclick="confirmDeleteContact()">Delete</button>
+</div>
+</div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -397,7 +411,7 @@ const firebaseConfig={apiKey:"AIzaSyDfJhbsYH8LNgciNcoNKmwhZNWAKNLsXM",authDomain
 firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const WORDLIST=["abandon","ability","able","about","above","absent","absorb","abstract","absurd","abuse","access","accident","account","accuse","achieve","acid","acoustic","acquire","across","act","action","actor","actress","actual","adapt","add","addict","address","adjust","admit","adult","advance","advice","aerobic","affair","afford","afraid","again","age","agent","agree","ahead","aim","air","airport","aisle","alarm","album","alcohol","alert","alien","all","alley","allow","almost","alone","alpha","already","also","alter","always","amateur","amazing","among","amount","amused","analyst","anchor","ancient","anger","angle","angry","animal","ankle","announce","annual","another","answer","antenna","antique","anxiety","any","apart","apology","appear","apple","approve","april","arch","arctic","area","arena","argue","arm","armed","armor","army","around","arrange","arrest","arrive","arrow","art","artefact","artist","artwork","ask","aspect","assault","asset","assist","assume","asthma","athlete","atom","attack","attend","attitude","attract","auction","audit","august","aunt","author","auto","autumn","average","avocado","avoid","awake","aware","awesome","awful","awkward","axis","baby","bachelor","bacon","badge","bag","balance","balcony","ball","bamboo","banana","banner","bar","barely","bargain","barrel","base","basic","basket","battle","beach","bean","beauty","because","become","beef","before","begin","behave","behind","believe","below","belt","bench","benefit","best","betray","better","between","beyond","bicycle","bid","bike","bind","biology","bird","birth","bitter","black","blade","blame","blanket","blast","bleak","bless","blind","blood","blossom","blow","blue","blur","blush","board","boat","body","boil","bomb","bone","bonus","book","boost","border","boring","borrow","boss","bottom","bounce","box","boy","bracket","brain","brand","brass","brave","bread","breeze","brick","bridge","brief","bright","bring","brisk","broccoli","broken","bronze","broom","brother","brown","brush","bubble","buddy","budget","buffalo","build","bulb","bulk","bullet","bundle","bunny","burden","burger","burst","bus","business","busy","butter","buyer","buzz","cabbage","cabin","cable","cactus","cage","cake","call","calm","camera","camp","can","canal","cancel","candy","cannon","canoe","canvas","canyon","capable","capital","captain","car","carbon","card","cargo","carpet","carry","cart","case","cash","casino","castle","casual","cat","catalog","catch","category","cattle","caught","cause","caution","cave","ceiling","celery","cement","census","century","cereal","certain","chair","chalk","champion","change","chaos","chapter","charge","chase","cheap","check","cheese","chef","cherry","chest","chicken","chief","child","chimney","choice","choose","chronic","chuckle","chunk","churn","citizen","city","civil","claim","clap","clarify","claw","clay","clean","clerk","clever","click","client","cliff","climb","clinic","clip","clock","clog","close","cloth","cloud","clown","club","clump","cluster","clutch","coach","coast","coconut","code","coffee","coil","coin","collect","color","column","combine","come","comfort","comic","common","company","concert","conduct","confirm","congress","connect","consider","control","convince","cook","cool","copper","copy","coral","core","corn","correct","cost","cotton","couch","country","couple","course","cousin","cover","coyote","crack","cradle","craft","cram","crane","crash","crater","crawl","crazy","cream","credit","creek","crew","cricket","crime","crisp","critic","crop","cross","crouch","crowd","crucial","cruel","cruise","crumble","crush","cry","crystal","cube","culture","cup","cupboard","curious","current","curtain","curve","cushion","custom","cute","cycle","dad","damage","damp","dance","danger","daring","dash","daughter","dawn","day","deal","debate","debris","decade","december","decide","decline","decorate","decrease","deer","defense","define","defy","degree","delay","deliver","demand","demise","denial","dentist","deny","depart","depend","deposit","depth","deputy","derive","describe","desert","design","desk","despair","destroy","detail","detect","develop","device","devote","diagram","dial","diamond","diary","dice","diesel","diet","differ","digital","dignity","dilemma","dinner","dinosaur","direct","dirt","disagree","discover","disease","dish","dismiss","disorder","display","distance","divert","divide","divorce","dizzy","doctor","document","dog","doll","dolphin","domain","donate","donkey","donor","door","dose","double","dove","draft","dragon","drama","drastic","draw","dream","dress","drift","drill","drink","drip","drive","drop","drum","dry","duck","dumb","dune","during","dust","dutch","duty","dwarf","dynamic","eager","eagle","early","earn","earth","easily","east","easy","echo","ecology","economy","edge","edit","educate","effort","egg","eight","either","elbow","elder","electric","elegant","element","elephant","elevator","elite","else","embark","embody","embrace","emerge","emotion","employ","empower","empty","enable","encourage","end","endless","endorse","enemy","energy","enforce","engage","engine","enhance","enjoy","enlist","enough","enrich","enroll","ensure","enter","entire","entry","envelope","episode","equal","equip","era","erase","erode","erosion","error","erupt","escape","essay","essence","estate","eternal","ethics","evidence","evil","evoke","evolve","exact","example","excess","exchange","excite","exclude","excuse","execute","exercise","exhaust","exhibit","exile","exist","exit","exotic","expand","expect","expire","explain","expose","express","extend","extra","eye","eyebrow","fabric","face","faculty","fade","faint","faith","fall","false","fame","family","famous","fan","fancy","fantasy","farm","fashion","fat","fatal","father","fatigue","fault","favorite","feature","february","federal","fee","feed","feel","female","fence","festival","fetch","fever","few","fiber","fiction","field","figure","file","film","filter","final","find","fine","finger","finish","fire","firm","fiscal","fish","fit","fitness","fix","flag","flame","flash","flat","flavor","flee","flight","flip","float","flock","floor","flower","fluid","flush","fly","foam","focus","fog","foil","fold","follow","food","foot","force","forest","forget","fork","fortune","forum","forward","fossil","foster","found","fox","fragile","frame","frequent","fresh","friend","fringe","frog","front","frost","frown","frozen","fruit","fuel","fun","funny","furnace","fury","future","gadget","gain","galaxy","gallery","game","gap","garage","garbage","garden","garlic","garment","gas","gasp","gate","gather","gauge","gaze","general","genius","genre","gentle","genuine","gesture","ghost","giant","gift","giggle","ginger","giraffe","girl","give","glad","glance","glare","glass","glide","glimpse","globe","gloom","glory","glove","glow","glue","goat","goddess","gold","good","goose","gorilla","gospel","gossip","govern","gown","grab","grace","grain","grant","grape","grass","gravity","great","green","grid","grief","grit","grocery","group","grow","grunt","guard","guess","guide","guilt","guitar","gun","gym","habit","hair","half","hammer","hamster","hand","happy","harbor","hard","harsh","harvest","hat","have","hawk","hazard","head","health","heart","heavy","hedgehog","height","hello","helmet","help","hen","hero","hip","hire","history","hobby","hockey","hold","hole","holiday","hollow","home","honey","hood","hope","horn","horror","horse","hospital","host","hotel","hour","hover","hub","huge","human","humble","humor","hundred","hungry","hunt","hurdle","hurry","hurt","husband","hybrid","ice","icon","idea","identify","idle","ignore","ill","illegal","illness","image","imitate","immense","immune","impact","impose","improve","impulse","inch","include","income","increase","index","indicate","indoor","industry","infant","inflict","inform","initial","inject","inmate","inner","innocent","input","inquiry","insane","insect","inside","inspire","install","intact","interest","into","invest","invite","involve","iron","island","isolate","issue","item","ivory","jacket","jaguar","jar","jazz","jealous","jeans","jelly","jewel","job","join","joke","journey","joy","judge","juice","jump","jungle","junior","junk","just","kangaroo","keen","keep","ketchup","key","kick","kid","kidney","kind","kingdom","kiss","kit","kitchen","kite","kitten","kiwi","knee","knife","knock","know","lab","label","labor","ladder","lady","lake","lamp","language","laptop","large","later","latin","laugh","laundry","lava","law","lawn","lawsuit","layer","lazy","leader","leaf","learn","leave","lecture","left","leg","legal","legend","leisure","lemon","lend","length","lens","leopard","lesson","letter","level","liberty","library","license","life","lift","light","like","limb","limit","link","lion","liquid","list","little","live","lizard","load","loan","lobster","local","lock","logic","lonely","long","loop","lottery","loud","lounge","love","loyal","lucky","luggage","lumber","lunar","lunch","luxury","lyrics","machine","mad","magic","magnet","maid","mail","main","major","make","mammal","man","manage","mandate","mango","mansion","manual","maple","marble","march","margin","marine","market","marriage","mask","mass","master","match","material","math","matrix","matter","maximum","maze","meadow","mean","measure","meat","mechanic","medal","media","melody","melt","member","memory","mention","menu","mercy","merge","merit","merry","mesh","message","metal","method","middle","midnight","milk","million","mimic","mind","minimum","minor","minute","miracle","mirror","misery","miss","mistake","mix","mixed","mixture","mobile","model","modify","mom","moment","monitor","monkey","monster","month","moon","moral","more","morning","mosquito","mother","motion","motor","mountain","mouse","move","movie","much","muffin","mule","multiply","muscle","museum","mushroom","music","must","mutual","myself","mystery","myth","naive","name","napkin","narrow","nasty","nation","nature","near","neck","need","negative","neglect","neither","nephew","nerve","nest","net","network","neutral","never","news","next","nice","night","noble","noise","nominee","noodle","normal","north","nose","notable","nothing","notice","novel","now","nuclear","number","nurse","nut","oak","obey","object","oblige","obscure","observe","obtain","obvious","occur","ocean","october","odor","off","offer","office","often","oil","okay","old","olive","olympic","omit","once","one","onion","online","only","open","opera","opinion","oppose","option","orange","orbit","orchard","order","ordinary","organ","orient","original","orphan","ostrich","other","outdoor","outer","output","outside","oval","oven","over","own","owner","oxygen","oyster","ozone","pact","paddle","page","pair","palace","palm","panda","panel","panic","panther","paper","parade","parent","park","parrot","party","pass","patch","path","patient","patrol","pattern","pause","pave","payment","peace","peanut","pear","peasant","pelican","pen","penalty","pencil","people","pepper","perfect","permit","person","pet","phone","photo","phrase","physical","piano","picnic","picture","piece","pig","pigeon","pill","pilot","pink","pioneer","pipe","pistol","pitch","pizza","place","planet","plastic","plate","play","please","pledge","pluck","plug","plunge","poem","poet","point","polar","pole","police","pond","pony","pool","popular","portion","position","possible","post","potato","pottery","poverty","powder","power","practice","praise","predict","prefer","prepare","present","pretty","prevent","price","pride","primary","print","priority","prison","private","prize","problem","process","produce","profit","program","project","promote","proof","property","prosper","protect","proud","provide","public","pudding","pull","pulp","pulse","pumpkin","punch","pupil","puppy","purchase","purity","purpose","purse","push","put","puzzle","pyramid","quality","quantum","quarter","question","quick","quit","quiz","quote","rabbit","raccoon","race","rack","radar","radio","rage","rail","rain","raise","rally","ramp","ranch","random","range","rapid","rare","rate","rather","raven","raw","razor","ready","real","reason","rebel","rebuild","recall","receive","recipe","record","recycle","reduce","reflect","reform","region","regret","regular","reject","relax","release","relief","rely","remain","remember","remind","remove","render","renew","rent","reopen","repair","repeat","replace","report","require","rescue","resemble","resist","resource","response","result","retire","retreat","return","reunion","reveal","review","reward","rhythm","rib","ribbon","rice","rich","ride","ridge","rifle","right","rigid","ring","riot","ripple","risk","ritual","rival","river","road","roast","robot","robust","rocket","romance","roof","rookie","room","rose","rotate","rough","round","route","royal","rubber","rude","rug","rule","run","runway","rural","sad","saddle","sadness","safe","sail","salad","salmon","salon","salt","salute","same","sample","sand","satisfy","satoshi","sauce","sausage","save","say","scale","scan","scare","scatter","scene","scheme","school","science","scissors","scorpion","scout","scrap","screen","script","scrub","sea","search","season","seat","second","secret","section","security","seed","seek","segment","select","sell","seminar","senior","sense","sentence","series","service","session","settle","setup","seven","shadow","shaft","shallow","share","shed","shell","sheriff","shield","shift","shine","ship","shiver","shock","shoe","shoot","shop","short","shoulder","shove","shrimp","shrug","shuffle","shy","sibling","sick","side","siege","sight","sign","silent","silk","silly","silver","similar","simple","since","sing","siren","sister","situate","six","size","skate","sketch","ski","skill","skin","skirt","skull","slab","slam","sleep","slender","slice","slide","slight","slim","slogan","slot","slow","slush","small","smart","smile","smoke","smooth","snack","snake","snap","sniff","snow","soap","soccer","social","sock","soda","soft","solar","soldier","solid","solution","solve","someone","song","soon","sorry","sort","soul","sound","soup","source","south","space","spare","spatial","spawn","speak","special","speed","spell","spend","sphere","spice","spider","spike","spin","spirit","split","sponsor","spoon","sport","spot","spray","spread","spring","spy","square","squeeze","squirrel","stable","stadium","staff","stage","stairs","stamp","stand","start","state","stay","steak","steel","stem","step","stereo","stick","still","sting","stock","stomach","stone","stool","story","stove","strategy","street","strike","strong","struggle","student","stuff","stumble","style","subject","submit","subway","success","such","sudden","suffer","sugar","suggest","suit","summer","sun","sunny","sunset","super","supply","supreme","sure","surface","surge","surprise","surround","survey","suspect","sustain","swallow","swamp","swap","swarm","swear","sweet","swim","swing","switch","sword","symbol","symptom","syrup","system","table","tackle","tag","tail","talent","talk","tank","tape","target","task","taste","tattoo","taxi","teach","team","tell","ten","tenant","tennis","tent","term","test","text","thank","that","theme","then","theory","there","they","thing","this","thought","three","thrive","throw","thumb","thunder","ticket","tide","tiger","tilt","timber","time","tiny","tip","tired","tissue","title","toast","tobacco","today","toddler","toe","together","toilet","token","tomato","tomorrow","tone","tongue","tonight","tool","tooth","top","topic","topple","torch","tornado","tortoise","toss","total","tourist","toward","tower","town","toy","track","trade","traffic","tragic","train","transfer","trap","trash","travel","tray","treat","tree","trend","trial","tribe","trick","trigger","trim","trip","trophy","trouble","truck","true","truly","trumpet","trust","truth","try","tube","tuna","tunnel","turkey","turn","turtle","twelve","twenty","twice","twin","twist","two","type","typical","ugly","umbrella","unable","unaware","uncle","uncover","under","undo","unfair","unfold","unhappy","uniform","union","unique","unit","universe","unknown","unlock","until","unusual","unveil","update","upgrade","uphold","upon","upper","upset","urban","usage","use","used","useful","useless","usual","utility","vacant","vacuum","vague","valid","valley","valve","van","vanish","vapor","various","vast","vault","vehicle","velvet","vendor","venture","venue","verb","verify","version","very","vessel","veteran","viable","vibrant","vicious","victory","video","view","village","vintage","violin","virtual","virus","visa","visit","visual","vital","vivid","vocal","voice","void","volcano","volume","vote","voyage","wage","wagon","wait","walk","wall","walnut","want","warfare","warm","warrior","wash","wasp","waste","water","wave","way","wealth","weapon","wear","weasel","weather","web","wedding","weekend","weird","welcome","well","west","wet","whale","what","wheat","wheel","when","where","whip","whisper","wide","width","wife","wild","will","win","window","wine","wing","wink","winner","winter","wire","wisdom","wise","wish","witness","wolf","woman","wonder","wood","wool","word","work","world","worry","worth","wrap","wreck","wrestle","wrist","write","wrong","yard","year","yellow","you","young","youth","zebra","zero","zone","zoo"];
-let themeMode=localStorage.getItem('zoyra-theme')||'auto';
+let themeMode=localStorage.getItem('zoyra-theme')||'dark';
 const themeMeta=document.getElementById('themeColorMeta');
 const prefersDark=window.matchMedia('(prefers-color-scheme: dark)');
 function resolveTheme(){if(themeMode==='light')return'light';if(themeMode==='dark')return'dark';return prefersDark.matches?'dark':'light'}
@@ -432,18 +446,20 @@ async function encryptMessage(text,publicKey){const encoded=new TextEncoder().en
 async function decryptMessage(base64Cipher,privateKey){const cipherBuffer=base64ToArrayBuffer(base64Cipher);const decrypted=await window.crypto.subtle.decrypt({name:"RSA-OAEP"},privateKey,cipherBuffer);return new TextDecoder().decode(decrypted)}
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function makeId(){const a=new Uint32Array(12);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.random()*4294967296;let s='';for(let i=0;i<12;i++){s+=alphabet[a[i]%alphabet.length];if(i%4===3&&i!==11)s+='-'}return'ZY-'+s}
-function initId(){let id=localStorage.getItem('zoyra_preview_id');if(!id){id=makeId();localStorage.setItem('zoyra_preview_id',id)}document.getElementById('userId').textContent=id;document.getElementById('displayName').value=localStorage.getItem('zoyra_display_name')||''}
+function initId(){let id=localStorage.getItem('zoyra_preview_id');if(!id){id=makeId();localStorage.setItem('zoyra_preview_id',id)}document.getElementById('userId').textContent=id;document.getElementById('displayName').value=localStorage.getItem('zoyra_display_name')||'';document.getElementById('profileIdDisplay').textContent=id}
 function saveProfile(){const field=document.getElementById('displayName');const name=field.value.trim();if(!name){showToast('Please enter a display name.');field.focus;return}localStorage.setItem('zoyra_display_name',name);loadProfile();showToast('Profile saved.')}
 function editProfile(){document.getElementById('profileEditSection').style.display='block';document.getElementById('profileDisplaySection').style.display='none';document.getElementById('displayName').value=localStorage.getItem('zoyra_display_name')||'';document.getElementById('profileEditSection').scrollIntoView({behavior:'smooth'})}
 function copyId(){const id=document.getElementById('userId').textContent;if(navigator.clipboard)navigator.clipboard.writeText(id).then(()=>showToast('ID copied.'));else showToast('Select and copy your ID manually.')}
-function go(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);if(id==='chats')renderChats();if(id==='contacts')renderContacts();if(id==='calls'||id==='profile')renderCallHistory()}
+function go(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);if(id==='chats')renderChats();if(id==='contacts')renderContacts();if(id==='profile')renderCallHistory()}
 function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),3000)}
 function playNotificationSound(){try{const audioCtx=new(window.AudioContext||window.webkitAudioContext)();const oscillator=audioCtx.createOscillator();const gainNode=audioCtx.createGain();oscillator.connect(gainNode);gainNode.connect(audioCtx.destination);oscillator.type='sine';oscillator.frequency.setValueAtTime(800,audioCtx.currentTime);gainNode.gain.setValueAtTime(0.1,audioCtx.currentTime);oscillator.start();oscillator.stop(audioCtx.currentTime+0.15)}catch(e){}}
 let ringtoneCtx=null;let ringtoneInterval=null;
 function startRingtone(){try{ringtoneCtx=new(window.AudioContext||window.webkitAudioContext)();let ringCount=0;const maxRings=30;function playRing(){if(ringCount>=maxRings){stopRingtone();return}const osc=ringtoneCtx.createOscillator();const gain=ringtoneCtx.createGain();osc.connect(gain);gain.connect(ringtoneCtx.destination);osc.frequency.setValueAtTime(440,ringtoneCtx.currentTime);osc.frequency.setValueAtTime(480,ringtoneCtx.currentTime+0.4);gain.gain.setValueAtTime(0.2,ringtoneCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.01,ringtoneCtx.currentTime+0.8);osc.start(ringtoneCtx.currentTime);osc.stop(ringtoneCtx.currentTime+0.8);ringCount++}playRing();ringtoneInterval=setInterval(playRing,1500)}catch(e){console.error('Ringtone error:',e)}}
 function stopRingtone(){if(ringtoneInterval){clearInterval(ringtoneInterval);ringtoneInterval=null}if(ringtoneCtx){ringtoneCtx.close().catch(()=>{});ringtoneCtx=null}}
 function readContacts(){try{const v=JSON.parse(localStorage.getItem('zoyra_contacts')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-function renderContacts(){const list=document.getElementById('contactList');if(!list)return;const contacts=readContacts();list.innerHTML='';if(contacts.length===0){list.innerHTML='<div class="empty"><div class="symbol">👥</div><strong>No contacts added</strong><p>Tap + to add your first contact.</p></div>';return}contacts.forEach((contact,index)=>{const row=document.createElement('div');row.className='contact-item';const avatar=document.createElement('div');avatar.className='chat-avatar r'+(index%6);avatar.textContent=(contact.name||contact.id).slice(0,1).toUpperCase();const main=document.createElement('div');main.className='contact-main';const strong=document.createElement('div');strong.className='contact-name';strong.textContent=contact.name||'ZOYRA contact';const small=document.createElement('div');small.className='contact-id';small.textContent=contact.id;main.append(strong,small);row.addEventListener('click',(e)=>{if(e.target.tagName==='BUTTON')return;openChatFromContacts(contact.id)});const remove=document.createElement('button');remove.className='contact-remove';remove.textContent='Remove';remove.addEventListener('click',(e)=>{e.stopPropagation();if(confirm(`Remove "${contact.name||contact.id}"?`)){const c=readContacts();c.splice(index,1);localStorage.setItem('zoyra_contacts',JSON.stringify(c));renderContacts();showToast('Contact removed.')}});row.append(avatar,main,remove);list.appendChild(row)})}
+function renderContacts(){const list=document.getElementById('contactList');if(!list)return;const contacts=readContacts();list.innerHTML='';if(contacts.length===0){list.innerHTML='<div class="empty"><div class="symbol">👥</div><strong>No contacts added</strong><p>Tap + to add your first contact.</p></div>';return}contacts.forEach((contact,index)=>{const row=document.createElement('div');row.className='contact-item';const avatar=document.createElement('div');avatar.className='chat-avatar r'+(index%6);avatar.textContent=(contact.name||contact.id).slice(0,1).toUpperCase();const main=document.createElement('div');main.className='contact-main';const strong=document.createElement('div');strong.className='contact-name';strong.textContent=contact.name||'ZOYRA contact';const small=document.createElement('div');small.className='contact-id';small.textContent=contact.id;main.append(strong,small);row.addEventListener('click',(e)=>{if(e.target.tagName==='BUTTON')return;openChatFromContacts(contact.id)});let pressTimer=null;const startPress=(e)=>{e.preventDefault();pressTimer=setTimeout(()=>{showContactDeleteMenu(contact.id,contact.name,index)},800)};const cancelPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null}};row.addEventListener('mousedown',startPress);row.addEventListener('touchstart',startPress,{passive:false});row.addEventListener('mouseup',cancelPress);row.addEventListener('mouseleave',cancelPress);row.addEventListener('touchend',cancelPress);row.addEventListener('touchmove',cancelPress);row.append(avatar,main);list.appendChild(row)})}
+function showContactDeleteMenu(contactId,contactName,index){window._pendingDeleteContact={id:contactId,name:contactName,index:index};document.getElementById('contactDeleteTitle').textContent='Delete '+contactName+'?';document.getElementById('contactDeleteText').textContent='This will remove the contact from your list.';document.getElementById('contactDeleteModal').classList.add('show')}
+function confirmDeleteContact(){const pc=window._pendingDeleteContact;if(!pc)return;const contacts=readContacts();contacts.splice(pc.index,1);localStorage.setItem('zoyra_contacts',JSON.stringify(contacts));closeModal('contactDeleteModal');renderContacts();showToast('Contact deleted.')}
 function showAddContactModal(){document.getElementById('modalContactName').value='';document.getElementById('modalContactId').value='';document.getElementById('addContactModal').classList.add('show')}
 function addContactFromModal(){const id=document.getElementById('modalContactId').value.trim().toUpperCase();const name=document.getElementById('modalContactName').value.trim();if(!/^ZY-(?:[A-HJ-NP-Z2-9]{4}-){2}[A-HJ-NP-Z2-9]{4}$/.test(id)){showToast('Enter ID in format ZY-XXXX-XXXX-XXXX.');return}if(id===localStorage.getItem('zoyra_preview_id')){showToast('You cannot add your own ID.');return}const contacts=readContacts();if(contacts.some(c=>c.id===id)){showToast('ID already in contacts.');return}contacts.push({id,name});localStorage.setItem('zoyra_contacts',JSON.stringify(contacts));closeModal('addContactModal');renderContacts();showToast('Contact saved.')}
 function openChatFromContacts(contactId){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('chats').classList.add('active');document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));document.querySelector('[data-screen="chats"]').classList.add('active');window.scrollTo(0,0);openChat(contactId)}
