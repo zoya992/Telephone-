@@ -3,344 +3,400 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" id="themeColorMeta">
-<title>ZOYRA — Secure Chat</title>
+<meta name="theme-color" content="#e0f2ff" id="themeColorMeta">
+<title>ZOYRA — Private conversations</title>
 <style>
-/* ===== CLEAN PRO THEME ===== */
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-text: #ffffff;
-  --danger: #ef4444;
-  --success: #10b981;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08);
-  --shadow-lg: 0 4px 6px -1px rgba(0,0,0,0.1);
+/* ===== LIGHT THEME (Default) ===== */
+:root{
+--bg1:#dceeff;--bg2:#e8e4ff;--bg3:#ffffff;
+--glass:rgba(255,255,255,0.55);--glass2:rgba(255,255,255,0.7);
+--line:rgba(139,92,246,0.18);
+--text:#1a1a2e;--muted:#5a6b8c;
+--accent:#8b5cf6;--accent2:#06b6d4;--accent3:#a78bfa;
+--green:#10b981;--danger:#ef4444;--warn:#f59e0b;
+--glow:rgba(139,92,246,0.35);--glow2:rgba(6,182,212,0.3);
+--shadow:0 8px 32px rgba(139,92,246,0.15);
+--btn-grad:linear-gradient(135deg,#a78bfa,#6366f1);
+--nav-bg:rgba(255,255,255,0.65);
 }
-
-html[data-theme="dark"] {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-2: #334155;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #334155;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-text: #ffffff;
-  --danger: #f87171;
-  --success: #34d399;
-  --shadow: 0 1px 3px rgba(0,0,0,0.3);
-  --shadow-lg: 0 4px 6px -1px rgba(0,0,0,0.4);
+/* ===== DARK THEME ===== */
+html[data-theme="dark"]{
+--bg1:#0a0e27;--bg2:#1a0b2e;--bg3:#0d1528;
+--glass:rgba(30,41,59,0.55);--glass2:rgba(30,41,59,0.7);
+--line:rgba(139,92,246,0.3);
+--text:#f4f7ff;--muted:#9eacc5;
+--accent:#829cff;--accent2:#00d4ff;--accent3:#a8b8ff;
+--green:#57d6a0;--danger:#ff7e88;--warn:#ffb84d;
+--glow:rgba(130,156,255,0.4);--glow2:rgba(0,212,255,0.35);
+--shadow:0 8px 32px rgba(0,0,0,0.4);
+--btn-grad:linear-gradient(135deg,#b5c2ff,#829cff);
+--nav-bg:rgba(13,21,40,0.75);
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  min-height: 100vh;
-  transition: background-color 0.2s, color 0.2s;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%);
+color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+min-height:100vh;transition:background 0.6s ease,color 0.6s ease;
+background-attachment:fixed;
 }
-button, input, textarea { font-family: inherit; }
-button { cursor: pointer; border: none; background: none; color: inherit; }
-
-.app { max-width: 600px; margin: 0 auto; min-height: 100vh; padding: 16px; padding-bottom: 90px; }
-
+button,input,textarea{font:inherit}button{cursor:pointer;border:none;background:none;color:inherit}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom))}
 /* ===== HEADER ===== */
-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 0; margin-bottom: 20px;
-}
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.5px; }
-.logo {
-  width: 32px; height: 32px; border-radius: 8px;
-  background: var(--primary); color: var(--primary-text);
-  display: grid; place-items: center; font-weight: 800; font-size: 18px;
-}
-.theme-btn { font-size: 20px; padding: 8px; border-radius: 50%; }
-.theme-btn:hover { background: var(--surface-2); }
-
+header{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:20px}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--btn-grad);display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:0;box-shadow:0 0 16px var(--glow)}
+.theme-btn{font-size:22px;padding:8px;border-radius:50%;transition:0.3s;filter:drop-shadow(0 0 6px var(--glow))}
+.theme-btn:active{transform:scale(0.9)}
+/* ===== HERO LOGO ===== */
+.hero{display:flex;flex-direction:column;align-items:center;padding:20px 0 10px}
+.hero-logo{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:56px;font-weight:900;color:#fff;
+background:linear-gradient(135deg,#a78bfa,#6366f1,#06b6d4);
+box-shadow:0 0 40px var(--glow),inset 0 0 20px rgba(255,255,255,0.3);
+border:3px solid rgba(255,255,255,0.4);animation:floatLogo 4s ease-in-out infinite}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-name{font-size:30px;font-weight:900;letter-spacing:.08em;margin-top:16px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:6px}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
 /* ===== SCREENS ===== */
-.screen { display: none; animation: fadeIn 0.2s ease-out; }
-.screen.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px; }
-.sub { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
-
-/* ===== CARDS ===== */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-}
-.idlabel { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 6px; }
-.userid { font-size: 18px; font-weight: 600; font-family: monospace; margin-bottom: 12px; word-break: break-all; }
-
+.screen{display:none;padding-top:10px;animation:fadeIn 0.4s ease-out}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;
+background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:26px;line-height:1.15;margin:6px 0 7px}
+h2{font-size:18px;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+/* ===== GLASS CARDS ===== */
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow);
+transition:background 0.4s,border-color 0.4s,transform 0.2s}
+.idlabel{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.userid{font-size:22px;letter-spacing:.05em;font-weight:800;margin:8px 0 14px;overflow-wrap:anywhere}
 /* ===== BUTTONS ===== */
-.btn {
-  background: var(--primary); color: var(--primary-text);
-  padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px;
-  transition: background 0.2s;
-}
-.btn:hover { background: var(--primary-hover); }
-.btn:active { transform: scale(0.98); }
-.btn.full { width: 100%; }
-.btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-.btn.secondary:hover { background: var(--border); }
-.btn.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
-.btn.danger { background: var(--danger); color: white; }
-
-/* ===== NAVIGATION ===== */
-.nav {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--surface); border-top: 1px solid var(--border);
-  display: flex; justify-content: center; gap: 8px;
-  padding: 12px 16px; z-index: 100;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-}
-.nav button {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  color: var(--text-muted); font-size: 11px; font-weight: 500;
-  padding: 6px 12px; border-radius: 8px; transition: 0.2s;
-}
-.nav button span { font-size: 20px; }
-.nav button.active { color: var(--primary); background: var(--surface-2); }
-.nav-badge {
-  background: var(--danger); color: white; font-size: 10px; font-weight: 700;
-  padding: 2px 6px; border-radius: 10px; position: absolute; top: -2px; right: -2px;
-}
-
-/* ===== LISTS ===== */
-.item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s;
-}
-.item:hover { background: var(--surface-2); }
-.avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: var(--primary); color: var(--primary-text);
-  display: grid; place-items: center; font-weight: 600; font-size: 16px; flex-shrink: 0;
-}
-.itemmain { flex: 1; min-width: 0; }
-.itemmain strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-.itemmain small { display: block; color: var(--text-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* ===== CHAT ROOM ===== */
-#messageList {
-  background: var(--surface-2); border-radius: 12px; padding: 12px;
-  min-height: 300px; max-height: 50vh; overflow-y: auto; margin-bottom: 12px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.msg { padding: 10px 14px; border-radius: 16px; max-width: 80%; font-size: 14px; line-height: 1.4; position: relative; }
-.msg.mine { background: var(--primary); color: var(--primary-text); align-self: flex-end; border-bottom-right-radius: 4px; }
-.msg.theirs { background: var(--surface); color: var(--text); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
-.msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; opacity: 0.8; }
-
+.btn{border-radius:14px;padding:13px 16px;font-weight:700;color:#fff;background:var(--btn-grad);transition:transform 0.1s,box-shadow 0.3s;box-shadow:0 4px 16px var(--glow)}
+.btn:active{transform:scale(0.96)}
+.btn.secondary{background:var(--glass2);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn.full{width:100%}
+.btn.danger{background:linear-gradient(135deg,#ff9ea3,#ef4444)}
+.btn.warn{background:linear-gradient(135deg,#ffd27a,#f59e0b)}
+.actions{display:flex;gap:9px}.actions>*{flex:1}
+/* ===== FLOATING PILL NAV ===== */
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border:1px solid var(--line);border-radius:30px;padding:8px 10px;
+display:flex;gap:4px;z-index:5;box-shadow:0 8px 32px rgba(0,0,0,0.18);transition:background 0.4s}
+.nav button{color:var(--muted);font-size:10px;padding:8px 14px;border-radius:22px;min-width:62px;transition:0.3s;position:relative}
+.nav button span{display:block;font-size:19px;margin-bottom:2px}
+.nav button.active{color:var(--accent);background:var(--glass2);box-shadow:0 0 12px var(--glow)}
+.nav button.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.nav-badge{position:absolute;top:3px;right:8px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:8px;min-width:16px;text-align:center}
+/* ===== LIST ITEMS ===== */
+.item{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;position:relative;
+background:linear-gradient(135deg,#64748b,#334155);border:2px solid var(--accent);box-shadow:0 0 12px var(--glow)}
+.avatar.r0{border-color:#f59e0b;box-shadow:0 0 12px rgba(245,158,11,0.5)}
+.avatar.r1{border-color:#06b6d4;box-shadow:0 0 12px rgba(6,182,212,0.5)}
+.avatar.r2{border-color:#8b5cf6;box-shadow:0 0 12px rgba(139,92,246,0.5)}
+.avatar.r3{border-color:#10b981;box-shadow:0 0 12px rgba(16,185,129,0.5)}
+.avatar.r4{border-color:#ef4444;box-shadow:0 0 12px rgba(239,68,68,0.5)}
+.online-dot{position:absolute;bottom:1px;right:1px;width:12px;height:12px;background:var(--green);border:2px solid var(--bg3);border-radius:50%}
+.itemmain{flex:1;min-width:0}
+.itemmain strong{display:block}
+.itemmain small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}
+.empty .symbol{font-size:38px;margin-bottom:8px}
 /* ===== FORMS ===== */
-.fieldinput {
-  width: 100%; padding: 12px; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 8px; color: var(--text);
-  font-size: 14px; outline: none; transition: border-color 0.2s;
-}
-.fieldinput:focus { border-color: var(--primary); }
-
-/* ===== MODALS ===== */
-.modal-overlay {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
-  z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
-}
-.modal-overlay.show { display: flex; }
-.modal {
-  background: var(--surface); border-radius: 16px; padding: 24px;
-  max-width: 400px; width: 100%; box-shadow: var(--shadow-lg);
-}
-.modal h3 { margin-bottom: 12px; font-size: 18px; }
-.modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
-
+.field{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}
+.fieldinput{width:100%;padding:13px;background:var(--glass2);color:var(--text);border:1px solid var(--line);border-radius:14px;outline:none;transition:0.3s}
+.fieldinput:focus{border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
+/* ===== SETTINGS FEATURES ===== */
+.feature{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.feature:last-child{border:0}
+.feature .ico{font-size:22px;width:34px;text-align:center}
+.feature small{display:block;color:var(--muted)}
+.notice{font-size:12px;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px}
+/* ===== MESSAGES ===== */
+.msg{padding:10px 13px;border-radius:16px;max-width:85%;margin:8px 0;overflow-wrap:anywhere;position:relative;animation:msgPop 0.3s cubic-bezier(0.175,0.885,0.32,1.275)}
+@keyframes msgPop{from{opacity:0;transform:scale(0.85) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.msg.mine{background:var(--btn-grad);color:#fff;margin-left:auto;border-bottom-right-radius:5px;box-shadow:0 4px 12px var(--glow)}
+.msg.theirs{background:var(--glass2);color:var(--text);border:1px solid var(--line);margin-right:auto;border-bottom-left-radius:5px}
+.msg-meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:4px}
+.msg-time{font-size:10px;opacity:0.8}
+.msg-ticks{font-size:12px}
+.msg-ticks.sent{opacity:0.7}
+.msg-ticks.delivered{color:var(--accent2)}
+.msg-ticks.read{color:var(--green)}
+.msg-del{color:inherit;cursor:pointer;font-size:14px;padding:2px 5px;border-radius:6px;opacity:0.6}
+.msg-del:hover{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:24px 0}
 /* ===== TOAST ===== */
-.toast {
-  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
-  background: var(--text); color: var(--bg);
-  padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 2000;
-}
-.toast.show { opacity: 1; }
-
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--glass2);backdrop-filter:blur(16px);color:var(--text);border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:3000;max-width:90%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+/* ===== TYPING ===== */
+.typing-indicator{display:none;padding:10px 13px;background:var(--glass2);border:1px solid var(--line);border-radius:14px;width:fit-content;margin-bottom:8px}
+.typing-indicator span{display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin:0 2px;animation:bounce 1.4s infinite ease-in-out both}
+.typing-indicator span:nth-child(1){animation-delay:-0.32s}
+.typing-indicator span:nth-child(2){animation-delay:-0.16s}
+@keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
 /* ===== CALL OVERLAY ===== */
-#callOverlay {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--bg); z-index: 2000; display: none;
-  flex-direction: column; align-items: center; justify-content: space-between; padding: 60px 20px;
-}
-.call-avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--primary); color: var(--primary-text); display: grid; place-items: center; font-size: 40px; font-weight: 700; }
-.call-info { text-align: center; }
-.call-info h2 { font-size: 20px; margin-bottom: 8px; }
-.call-controls { display: flex; gap: 16px; }
-.call-btn { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); color: var(--text); display: grid; place-items: center; font-size: 24px; }
-.call-btn.btn-end { background: var(--danger); color: white; }
-.call-btn.btn-accept { background: var(--success); color: white; }
-
-/* ===== UTILS ===== */
-.text-center { text-align: center; }
-.mt-4 { margin-top: 16px; }
-.hidden { display: none !important; }
+#callOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at center,#1e293b,#000);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 20px 40px}
+.call-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#06b6d4);display:grid;place-items:center;font-size:48px;font-weight:900;color:#fff;margin-bottom:20px;animation:pulseRing 2s infinite}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(139,92,246,0.7)}70%{box-shadow:0 0 0 22px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+#remoteVideo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1}
+#localVideo{position:absolute;bottom:120px;right:20px;width:90px;height:130px;object-fit:cover;border-radius:16px;border:2px solid #fff;background:#333;z-index:2;box-shadow:0 10px 20px rgba(0,0,0,0.5)}
+.call-info{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,0.8)}
+.call-info h2{margin:0 0 8px;font-size:24px;font-weight:700}
+.call-info small{color:#cbd5e1;font-size:14px;letter-spacing:1px}
+.call-controls{position:relative;z-index:2;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.call-btn{width:56px;height:56px;border-radius:50%;font-size:22px;display:grid;place-items:center;color:#fff;transition:0.2s;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.call-btn:active{transform:scale(0.9)}
+.call-btn.active-toggle{background:var(--green)}
+.btn-end{background:#ef4444}.btn-mute{background:#334155}.btn-accept{background:#10b981}
+/* ===== REQUESTS ===== */
+.requests-section{margin-bottom:16px}
+.requests-header{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.requests-header strong{color:var(--warn);font-size:13px;letter-spacing:.05em}
+.requests-header small{color:var(--muted);font-size:11px}
+.request-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--glass);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.request-item .avatar{width:40px;height:40px;font-size:16px}
+.request-item .req-info{flex:1;min-width:0}
+.request-item .req-info strong{display:block;font-size:14px}
+.request-item .req-info small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.request-actions{display:flex;gap:6px}
+.request-actions button{padding:8px 10px;font-size:11px;border-radius:8px;font-weight:700}
+.req-accept{background:var(--green);color:#fff}
+.req-block{background:var(--glass2);color:var(--text);border:1px solid var(--line)}
+/* ===== CALL HISTORY ===== */
+.call-history-item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.call-history-item:active{background:var(--glass)}
+.call-history-item .avatar{width:40px;height:40px;font-size:16px}
+.call-history-item .call-info-text{flex:1}
+.call-history-item .call-info-text strong{display:block;font-size:14px}
+.call-history-item .call-info-text small{display:block;color:var(--muted);font-size:11px}
+.call-icon{font-size:20px}
+.call-icon.incoming{color:var(--green)}
+.call-icon.outgoing{color:var(--accent)}
+.call-icon.missed{color:var(--danger)}
+/* ===== RECOVERY ===== */
+.recovery-words{background:var(--glass2);border:1px dashed var(--warn);border-radius:14px;padding:16px;margin-top:12px;font-size:15px;font-weight:600;color:var(--warn);line-height:1.8;letter-spacing:0.5px}
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--glass2);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:400px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.modal h3{margin:0 0 12px;font-size:18px}
+.modal p{color:var(--muted);font-size:13px;margin:0 0 16px}
+.modal .btn{margin-top:8px}
+/* ===== FAB ===== */
+.fab-button{position:fixed;bottom:100px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--btn-grad);color:#fff;font-size:28px;display:grid;place-items:center;box-shadow:0 6px 20px var(--glow);z-index:100;transition:transform 0.2s}
+.fab-button:active{transform:scale(0.9)}
+/* ===== MENU ITEMS ===== */
+.chat-header-actions{display:flex;gap:4px}
+.menu-item{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.menu-item:last-child{border:0}
+.menu-item .ico{font-size:20px;width:28px}
+.menu-item strong{display:block;font-size:14px}
+.menu-item small{display:block;color:var(--muted);font-size:11px}
+.menu-item.danger strong{color:var(--danger)}
+/* ===== PROFILE ===== */
+.profile-display{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--glass2);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.profile-name{font-size:18px;font-weight:700;color:var(--text)}
+.edit-btn{border:1px solid var(--accent);color:var(--accent);padding:6px 12px;border-radius:10px;font-size:12px}
+.edit-btn:hover{background:var(--accent);color:#fff}
+.trust-text{text-align:center;padding:16px;color:var(--muted);font-size:13px;line-height:1.6}
+.trust-text .icon{font-size:24px;margin-bottom:8px}
+/* ===== THEME SELECTOR ===== */
+.theme-selector{display:flex;gap:8px;margin-top:12px}
+.theme-selector button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:12px;background:var(--glass2);border:1px solid var(--line);color:var(--text);transition:0.3s}
+.theme-selector button.active{background:var(--btn-grad);color:#fff;border-color:transparent;box-shadow:0 4px 12px var(--glow)}
+@media(min-width:560px){body{padding:20px 0}.app{border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px)}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="brand"><div class="logo">Z</div> ZOYRA</div>
-    <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">🌙</button>
-  </header>
+<header>
+  <div class="brand"><div class="logo">Z</div>ZOYRA</div>
+  <button id="themeToggle" class="theme-btn" title="Toggle Theme">🌙</button>
+</header>
 
-  <!-- HOME SCREEN -->
-  <section id="home" class="screen active">
-    <h1>Welcome to ZOYRA</h1>
-    <p class="sub">Secure, private messaging.</p>
-    
-    <div class="card">
-      <div class="idlabel">Your Profile</div>
-      <div id="profileDisplaySection">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong id="profileDisplayName" style="font-size:18px;">Not set</strong>
-          <button class="btn ghost" onclick="editProfile()">Edit</button>
-        </div>
-      </div>
-      <div id="profileEditSection" class="hidden mt-4">
-        <input id="displayName" class="fieldinput" placeholder="Enter your name" maxlength="32">
-        <button class="btn full mt-4" onclick="saveProfile()">Save</button>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-logo">Z</div>
+    <div class="hero-name" id="heroName">TANWIR</div>
+    <div class="hero-status"><i class="dot"></i> E2EE SECURE · Quantum Link Active</div>
+  </div>
+  <div class="card">
+    <div class="idlabel">YOUR ZOYRA ID</div>
+    <div class="userid" id="userId">Creating ID…</div>
+    <button class="btn secondary full" onclick="copyId()">Copy ZOYRA ID</button>
+    <div class="idlabel" style="margin-top:18px;color:var(--green)">🔒 ENCRYPTION STATUS: <span id="encStatus">Generating Keys...</span></div>
+    <div id="recoveryWarning" style="display:none;margin-top:12px;padding:12px;background:var(--glass2);border:1px solid var(--warn);border-radius:14px;font-size:12px;color:var(--warn)">
+      ⚠️ <strong>Important:</strong> Create your Recovery Code from Settings! If you lose your phone, this is the only way to get your ID back.
+    </div>
+  </div>
+  <div class="card">
+    <div class="idlabel">YOUR PROFILE</div>
+    <div id="profileEditSection">
+      <label class="field" for="displayName">Display name</label>
+      <input id="displayName" class="fieldinput" maxlength="32" placeholder="Enter your name">
+      <button class="btn full" style="margin-top:12px" onclick="saveProfile()">Save profile</button>
+    </div>
+    <div id="profileDisplaySection" style="display:none">
+      <div class="profile-display">
+        <div class="profile-name" id="profileDisplayName"></div>
+        <button class="edit-btn" onclick="editProfile()">✏️ Edit</button>
       </div>
     </div>
+  </div>
+  <div class="card">
+    <h2>How to chat</h2>
+    <p class="sub" style="margin:5px 0 0">1. Share your ZOYRA ID with a friend<br>2. Get their ZOYRA ID<br>3. Go to Chats → Start conversation</p>
+  </div>
+  <div class="notice">ZOYRA uses Strict End-to-End Encryption. Unknown messages appear in Requests.</div>
+</section>
 
-    <div class="card">
-      <div class="idlabel">Your ZOYRA ID</div>
-      <div class="userid" id="userId">Loading...</div>
-      <button class="btn secondary full" onclick="copyId()">Copy ID</button>
-    </div>
-
-    <div class="card">
-      <div class="idlabel">Encryption Status</div>
-      <div style="color: var(--success); font-weight: 600; font-size: 14px;" id="encStatus">Initializing...</div>
-    </div>
-  </section>
-
-  <!-- CHATS SCREEN -->
-  <section id="chats" class="screen">
-    <h1>Messages</h1>
-    <p class="sub">Your conversations</p>
-    <div id="chatList"></div>
-    <button class="btn full mt-4" onclick="startChat()">+ New Chat</button>
-    
-    <div id="chatRoom" class="hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:var(--bg); z-index:500; padding:16px; display:flex; flex-direction:column;">
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border);">
-        <button class="btn ghost" onclick="closeChat()">←</button>
-        <div class="avatar" id="chatAvatar" style="width:32px; height:32px; font-size:14px;">?</div>
-        <div style="flex:1;">
-          <strong id="chatTitle">User</strong>
-          <div style="font-size:12px; color:var(--text-muted);" id="chatSubtitle">ID</div>
-        </div>
-        <button class="btn ghost" onclick="startCall('audio')">📞</button>
-        <button class="btn ghost" onclick="startCall('video')">📹</button>
+<section id="chats" class="screen">
+  <div class="eyebrow">Your space</div><h1>Messages</h1><p class="sub">Real-time encrypted conversations.</p>
+  <div id="requestsSection" class="requests-section" style="display:none">
+    <div class="requests-header"><strong>📨 MESSAGE REQUESTS</strong><small id="requestsCount">0 new</small></div>
+    <div id="requestsList"></div>
+  </div>
+  <div id="chatList"></div>
+  <button class="btn full" id="startChatBtn" onclick="startChat()">＋ Start a conversation</button>
+  <div id="chatRoom" class="card" style="display:none">
+    <div class="actions" style="align-items:center">
+      <button class="btn ghost" style="flex:0 0 auto;padding:8px 12px;font-size:18px" onclick="closeChat()">←</button>
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px">
+        <div style="position:relative"><div class="avatar" style="width:32px;height:32px;font-size:14px" id="chatAvatar">?</div><div class="online-dot" id="chatOnlineDot" style="display:none"></div></div>
+        <div><strong id="chatTitle">Conversation</strong><div class="idlabel" id="chatSubtitle" style="font-size:10px"></div></div>
       </div>
-      <div id="messageList" style="flex:1;"></div>
-      <div style="display:flex; gap:8px; margin-top:12px;">
-        <input id="messageInput" class="fieldinput" placeholder="Type a message..." style="flex:1;">
-        <button class="btn" onclick="sendMessage()">Send</button>
+      <div class="chat-header-actions">
+        <button class="btn ghost" style="padding:8px 10px;font-size:16px" onclick="startCall('audio')" title="Audio Call">📞</button>
+        <button class="btn ghost" style="padding:8px 10px;font-size:16px" onclick="startCall('video')" title="Video Call">📹</button>
+        <button class="btn ghost" style="padding:8px 10px;font-size:18px" onclick="showChatMenu()" title="More">⋮</button>
       </div>
     </div>
-  </section>
+    <div id="messageList" style="min-height:200px;max-height:50vh;overflow:auto;margin:16px 0;padding:8px;background:var(--glass);border-radius:14px;border:1px solid var(--line)"></div>
+    <div id="typingIndicator" class="typing-indicator"><span></span><span></span><span></span></div>
+    <label class="field" for="messageInput">Message</label>
+    <div class="actions"><input id="messageInput" class="fieldinput" maxlength="1000" placeholder="Write a message…" style="min-width:0"><button class="btn" style="flex:0 0 auto" onclick="sendMessage()">Send</button></div>
+  </div>
+</section>
 
-  <!-- CONTACTS SCREEN -->
-  <section id="contacts" class="screen">
-    <h1>Contacts</h1>
-    <p class="sub">Your saved contacts</p>
-    <div id="contactList"></div>
-    <button class="btn full mt-4" onclick="showAddContactModal()">+ Add Contact</button>
-  </section>
+<section id="contacts" class="screen">
+  <div class="eyebrow">People</div><h1>Contacts</h1><p class="sub">Your saved contacts.</p>
+  <div id="contactList"></div>
+</section>
 
-  <!-- CALLS SCREEN -->
-  <section id="calls" class="screen">
-    <h1>Calls</h1>
-    <p class="sub">Recent calls</p>
-    <div id="callHistoryList"></div>
-  </section>
+<section id="calls" class="screen">
+  <div class="eyebrow">Stay connected</div><h1>Calls</h1><p class="sub">Your call history.</p>
+  <div id="callHistoryList"></div>
+  <div class="trust-text">
+    <div class="icon">🔒</div>
+    <strong>Your calls are 100% private</strong><br>
+    • No one can listen — not even us<br>
+    • Calls go directly between phones<br>
+    • Nothing is recorded or stored
+  </div>
+</section>
 
-  <!-- SETTINGS SCREEN -->
-  <section id="settings" class="screen">
-    <h1>Settings</h1>
-    <p class="sub">Manage your account</p>
-    
-    <div class="card">
-      <div class="item" onclick="showBackupOptions()">
-        <div class="avatar" style="background:var(--surface-2); color:var(--text);">🔑</div>
-        <div class="itemmain"><strong>Recovery Code</strong><small>Backup your account</small></div>
-      </div>
-      <div class="item" onclick="resetKeys()">
-        <div class="avatar" style="background:var(--surface-2); color:var(--text);">🔄</div>
-        <div class="itemmain"><strong>Reset Keys</strong><small>Generate new encryption keys</small></div>
-      </div>
-      <div class="item" onclick="shareApp()">
-        <div class="avatar" style="background:var(--surface-2); color:var(--text);">📤</div>
-        <div class="itemmain"><strong>Share ZOYRA</strong><small>Invite friends</small></div>
-      </div>
+<section id="settings" class="screen">
+  <div class="eyebrow">Your preferences</div><h1>Settings</h1><p class="sub">Control your ZOYRA experience.</p>
+  <div class="card">
+    <div class="idlabel">🎨 APPEARANCE</div>
+    <div class="theme-selector">
+      <button id="themeAuto" onclick="setTheme('auto')">🔄 Auto</button>
+      <button id="themeLight" onclick="setTheme('light')">☀️ Light</button>
+      <button id="themeDark" onclick="setTheme('dark')">🌙 Dark</button>
     </div>
-  </section>
+  </div>
+  <div class="card">
+    <div class="feature" onclick="showBackupOptions()"><div class="ico">🔑</div><div><strong>Backup & Recovery Code</strong><small>View or generate your recovery code</small></div></div>
+    <div class="feature" onclick="showRestoreModal()"><div class="ico">📥</div><div><strong>Restore from Recovery Code</strong><small>Lost your phone? Restore your ID here</small></div></div>
+    <div class="feature" onclick="resetKeys()"><div class="ico">🔄</div><div><strong>Reset encryption keys</strong><small>Free users: max 2 resets. Further resets require Premium.</small></div></div>
+    <div class="feature" onclick="shareApp()"><div class="ico">📤</div><div><strong>Share ZOYRA</strong><small>Invite friends to secure chat</small></div></div>
+    <div class="feature"><div class="ico">🌐</div><div><strong>Language</strong><small>English</small></div></div>
+  </div>
+  <footer>ZOYRA · Built with care<br>Privacy first.</footer>
+</section>
 </div>
 
-<!-- NAVIGATION -->
-<nav class="nav">
-  <button class="active" data-screen="home" onclick="go('home',this)"><span>⌂</span>Home</button>
-  <button data-screen="chats" onclick="go('chats',this)"><span>💬</span>Chats<span id="navBadge" class="nav-badge hidden">0</span></button>
-  <button data-screen="contacts" onclick="go('contacts',this)"><span>👥</span>Contacts</button>
-  <button data-screen="calls" onclick="go('calls',this)"><span>📞</span>Calls</button>
-  <button data-screen="settings" onclick="go('settings',this)"><span>⚙️</span>Settings</button>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-screen="home" onclick="go('home',this)"><span>⌂</span>Home</button>
+<button data-screen="chats" onclick="go('chats',this)"><span>▤</span>Chats<span id="navBadge" class="nav-badge" style="display:none">0</span></button>
+<button data-screen="contacts" onclick="go('contacts',this)"><span>♙</span>Contacts</button>
+<button data-screen="calls" onclick="go('calls',this)"><span>◉</span>Calls</button>
+<button data-screen="settings" onclick="go('settings',this)"><span>⚙</span>Settings</button>
 </nav>
+<div id="toast" class="toast" role="status"></div>
+<button class="fab-button" id="contactsFab" style="display:none" onclick="showAddContactModal()">+</button>
 
-<div id="toast" class="toast"></div>
-
-<!-- CALL OVERLAY -->
 <div id="callOverlay">
-  <div class="call-info">
-    <div class="call-avatar" id="callAvatar">?</div>
-    <h2 id="callStatusText">Calling...</h2>
-    <div id="callTimer" style="color:var(--text-muted); font-size:14px;">00:00</div>
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div class="call-info"><div class="call-avatar" id="callAvatar">?</div><h2 id="callStatusText">Connecting...</h2><small id="callTimer">00:00</small></div>
+  <div class="call-controls" id="callControlsIncoming" style="display:none">
+    <button class="call-btn btn-accept" onclick="acceptIncomingCall()">📞</button>
+    <button class="call-btn btn-end" onclick="rejectIncomingCall()">✕</button>
   </div>
   <div class="call-controls" id="callControlsActive">
-    <button class="call-btn" onclick="toggleMute()">🎤</button>
-    <button class="call-btn" id="flipBtn" onclick="flipCamera()">🔄</button>
+    <button class="call-btn btn-mute" id="muteBtn" onclick="toggleMute()">🎤</button>
+    <button class="call-btn btn-mute" id="speakerBtn" onclick="toggleSpeaker()" style="display:none">🔊</button>
+    <button class="call-btn btn-mute" id="flipBtn" onclick="flipCamera()" style="display:none">🔄</button>
     <button class="call-btn btn-end" onclick="endCall()">📞</button>
   </div>
 </div>
 
-<!-- MODALS -->
-<div class="modal-overlay" id="addContactModal">
-  <div class="modal">
-    <h3>Add Contact</h3>
-    <input id="modalContactName" class="fieldinput mt-4" placeholder="Name">
-    <input id="modalContactId" class="fieldinput mt-4" placeholder="ZOYRA ID (ZY-XXXX-XXXX-XXXX)">
-    <div style="display:flex; gap:8px; margin-top:16px;">
-      <button class="btn secondary" style="flex:1;" onclick="closeModal('addContactModal')">Cancel</button>
-      <button class="btn" style="flex:1;" onclick="addContactFromModal()">Save</button>
-    </div>
-  </div>
-</div>
+<div class="modal-overlay" id="backupOptionsModal"><div class="modal">
+  <h3>🔑 Choose Recovery Code Length</h3><p>Select how many words you want for your recovery code. More words = higher security.</p>
+  <button class="btn full" onclick="generateBackup(12)">Generate 12-Word Code (Recommended)</button>
+  <button class="btn secondary full" style="margin-top:8px" onclick="generateBackup(24)">Generate 24-Word Code (Ultra Secure)</button>
+  <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('backupOptionsModal')">Cancel</button>
+</div></div>
+
+<div class="modal-overlay" id="recoveryModal"><div class="modal">
+  <h3>🔑 Your Recovery Code</h3><p id="recoveryModalText">Write these words down in order and keep them safe.</p>
+  <div class="recovery-words" id="recoveryCodeDisplay"></div>
+  <button class="btn full" onclick="copyRecoveryCode()">📋 Copy Words</button>
+  <button class="btn secondary full" style="margin-top:8px" onclick="closeModal('recoveryModal')">I have saved it</button>
+</div></div>
+
+<div class="modal-overlay" id="restoreModal"><div class="modal">
+  <h3>📥 Restore Your ID</h3><p>Enter your ZOYRA ID and recovery words to restore your account.</p>
+  <label class="field">Your ZOYRA ID</label><input id="restoreIdInput" class="fieldinput" placeholder="ZY-XXXX-XXXX-XXXX" autocapitalize="characters">
+  <label class="field">Recovery Words (separated by spaces)</label><textarea id="restoreCodeInput" class="fieldinput" style="min-height:80px" placeholder="word1 word2 word3..."></textarea>
+  <button class="btn full" onclick="restoreFromCode()">Restore ID</button>
+  <button class="btn secondary full" style="margin-top:8px" onclick="closeModal('restoreModal')">Cancel</button>
+</div></div>
+
+<div class="modal-overlay" id="addContactModal"><div class="modal">
+  <h3>➕ Add New Contact</h3>
+  <label class="field">Contact name</label><input id="modalContactName" class="fieldinput" maxlength="32" placeholder="Name (optional)">
+  <label class="field">Their ZOYRA ID</label><input id="modalContactId" class="fieldinput" maxlength="17" placeholder="ZY-XXXX-XXXX-XXXX" autocapitalize="characters">
+  <button class="btn full" onclick="addContactFromModal()">Save Contact</button>
+  <button class="btn secondary full" style="margin-top:8px" onclick="closeModal('addContactModal')">Cancel</button>
+</div></div>
+
+<div class="modal-overlay" id="chatMenuModal"><div class="modal">
+  <h3>Chat Options</h3>
+  <div class="menu-item" onclick="deleteCurrentChat();closeModal('chatMenuModal')"><div class="ico">🗑️</div><div><strong>Delete Chat</strong><small>Remove all messages in this chat</small></div></div>
+  <div class="menu-item danger" onclick="blockCurrentContact();closeModal('chatMenuModal')"><div class="ico">🚫</div><div><strong>Block User</strong><small>Block messages from this user</small></div></div>
+  <div class="menu-item" onclick="closeModal('chatMenuModal')"><div class="ico">✕</div><div><strong>Cancel</strong></div></div>
+</div></div>
+
+<div class="modal-overlay" id="callActionModal"><div class="modal">
+  <h3 id="callActionTitle">Call Options</h3><p id="callActionSubtitle"></p>
+  <div class="menu-item" onclick="callBackFromHistory()"><div class="ico">📞</div><div><strong>Call Back</strong><small>Start a new call</small></div></div>
+  <div class="menu-item" onclick="openChatFromHistory()"><div class="ico">💬</div><div><strong>Open Chat</strong><small>Send a message</small></div></div>
+  <div class="menu-item" onclick="viewContactFromHistory()"><div class="ico">ℹ️</div><div><strong>View Contact</strong><small>See contact details</small></div></div>
+  <div class="menu-item danger" onclick="removeCallRecord()"><div class="ico">🗑️</div><div><strong>Remove</strong><small>Delete this call record</small></div></div>
+  <div class="menu-item" onclick="closeModal('callActionModal')"><div class="ico">✕</div><div><strong>Cancel</strong></div></div>
+</div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// ===== FIREBASE CONFIG =====
 const firebaseConfig = {
   apiKey: "AIzaSyDfJhbsYH8LNgciNcoNKmwhZNWAKNLsXM",
   authDomain: "zoyra-chat.firebaseapp.com",
@@ -352,138 +408,287 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// ===== THEME LOGIC =====
-function toggleTheme() {
-  const html = document.documentElement;
-  const current = html.getAttribute('data-theme');
-  const newTheme = current === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', newTheme);
-  localStorage.setItem('zoyra-theme', newTheme);
-  document.getElementById('themeToggle').textContent = newTheme === 'dark' ? '☀️' : '🌙';
-  document.getElementById('themeColorMeta').setAttribute('content', newTheme === 'dark' ? '#0f172a' : '#ffffff');
+const WORDLIST = ["abandon","ability","able","about","above","absent","absorb","abstract","absurd","abuse","access","accident","account","accuse","achieve","acid","acoustic","acquire","across","act","action","actor","actress","actual","adapt","add","addict","address","adjust","admit","adult","advance","advice","aerobic","affair","afford","afraid","again","age","agent","agree","ahead","aim","air","airport","aisle","alarm","album","alcohol","alert","alien","all","alley","allow","almost","alone","alpha","already","also","alter","always","amateur","amazing","among","amount","amused","analyst","anchor","ancient","anger","angle","angry","animal","ankle","announce","annual","another","answer","antenna","antique","anxiety","any","apart","apology","appear","apple","approve","april","arch","arctic","area","arena","argue","arm","armed","armor","army","around","arrange","arrest","arrive","arrow","art","artefact","artist","artwork","ask","aspect","assault","asset","assist","assume","asthma","athlete","atom","attack","attend","attitude","attract","auction","audit","august","aunt","author","auto","autumn","average","avocado","avoid","awake","aware","awesome","awful","awkward","axis","baby","bachelor","bacon","badge","bag","balance","balcony","ball","bamboo","banana","banner","bar","barely","bargain","barrel","base","basic","basket","battle","beach","bean","beauty","because","become","beef","before","begin","behave","behind","believe","below","belt","bench","benefit","best","betray","better","between","beyond","bicycle","bid","bike","bind","biology","bird","birth","bitter","black","blade","blame","blanket","blast","bleak","bless","blind","blood","blossom","blow","blue","blur","blush","board","boat","body","boil","bomb","bone","bonus","book","boost","border","boring","borrow","boss","bottom","bounce","box","boy","bracket","brain","brand","brass","brave","bread","breeze","brick","bridge","brief","bright","bring","brisk","broccoli","broken","bronze","broom","brother","brown","brush","bubble","buddy","budget","buffalo","build","bulb","bulk","bullet","bundle","bunny","burden","burger","burst","bus","business","busy","butter","buyer","buzz","cabbage","cabin","cable","cactus","cage","cake","call","calm","camera","camp","can","canal","cancel","candy","cannon","canoe","canvas","canyon","capable","capital","captain","car","carbon","card","cargo","carpet","carry","cart","case","cash","casino","castle","casual","cat","catalog","catch","category","cattle","caught","cause","caution","cave","ceiling","celery","cement","census","century","cereal","certain","chair","chalk","champion","change","chaos","chapter","charge","chase","cheap","check","cheese","chef","cherry","chest","chicken","chief","child","chimney","choice","choose","chronic","chuckle","chunk","churn","citizen","city","civil","claim","clap","clarify","claw","clay","clean","clerk","clever","click","client","cliff","climb","clinic","clip","clock","clog","close","cloth","cloud","clown","club","clump","cluster","clutch","coach","coast","coconut","code","coffee","coil","coin","collect","color","column","combine","come","comfort","comic","common","company","concert","conduct","confirm","congress","connect","consider","control","convince","cook","cool","copper","copy","coral","core","corn","correct","cost","cotton","couch","country","couple","course","cousin","cover","coyote","crack","cradle","craft","cram","crane","crash","crater","crawl","crazy","cream","credit","creek","crew","cricket","crime","crisp","critic","crop","cross","crouch","crowd","crucial","cruel","cruise","crumble","crush","cry","crystal","cube","culture","cup","cupboard","curious","current","curtain","curve","cushion","custom","cute","cycle","dad","damage","damp","dance","danger","daring","dash","daughter","dawn","day","deal","debate","debris","decade","december","decide","decline","decorate","decrease","deer","defense","define","defy","degree","delay","deliver","demand","demise","denial","dentist","deny","depart","depend","deposit","depth","deputy","derive","describe","desert","design","desk","despair","destroy","detail","detect","develop","device","devote","diagram","dial","diamond","diary","dice","diesel","diet","differ","digital","dignity","dilemma","dinner","dinosaur","direct","dirt","disagree","discover","disease","dish","dismiss","disorder","display","distance","divert","divide","divorce","dizzy","doctor","document","dog","doll","dolphin","domain","donate","donkey","donor","door","dose","double","dove","draft","dragon","drama","drastic","draw","dream","dress","drift","drill","drink","drip","drive","drop","drum","dry","duck","dumb","dune","during","dust","dutch","duty","dwarf","dynamic","eager","eagle","early","earn","earth","easily","east","easy","echo","ecology","economy","edge","edit","educate","effort","egg","eight","either","elbow","elder","electric","elegant","element","elephant","elevator","elite","else","embark","embody","embrace","emerge","emotion","employ","empower","empty","enable","encourage","end","endless","endorse","enemy","energy","enforce","engage","engine","enhance","enjoy","enlist","enough","enrich","enroll","ensure","enter","entire","entry","envelope","episode","equal","equip","era","erase","erode","erosion","error","erupt","escape","essay","essence","estate","eternal","ethics","evidence","evil","evoke","evolve","exact","example","excess","exchange","excite","exclude","excuse","execute","exercise","exhaust","exhibit","exile","exist","exit","exotic","expand","expect","expire","explain","expose","express","extend","extra","eye","eyebrow","fabric","face","faculty","fade","faint","faith","fall","false","fame","family","famous","fan","fancy","fantasy","farm","fashion","fat","fatal","father","fatigue","fault","favorite","feature","february","federal","fee","feed","feel","female","fence","festival","fetch","fever","few","fiber","fiction","field","figure","file","film","filter","final","find","fine","finger","finish","fire","firm","fiscal","fish","fit","fitness","fix","flag","flame","flash","flat","flavor","flee","flight","flip","float","flock","floor","flower","fluid","flush","fly","foam","focus","fog","foil","fold","follow","food","foot","force","forest","forget","fork","fortune","forum","forward","fossil","foster","found","fox","fragile","frame","frequent","fresh","friend","fringe","frog","front","frost","frown","frozen","fruit","fuel","fun","funny","furnace","fury","future","gadget","gain","galaxy","gallery","game","gap","garage","garbage","garden","garlic","garment","gas","gasp","gate","gather","gauge","gaze","general","genius","genre","gentle","genuine","gesture","ghost","giant","gift","giggle","ginger","giraffe","girl","give","glad","glance","glare","glass","glide","glimpse","globe","gloom","glory","glove","glow","glue","goat","goddess","gold","good","goose","gorilla","gospel","gossip","govern","gown","grab","grace","grain","grant","grape","grass","gravity","great","green","grid","grief","grit","grocery","group","grow","grunt","guard","guess","guide","guilt","guitar","gun","gym","habit","hair","half","hammer","hamster","hand","happy","harbor","hard","harsh","harvest","hat","have","hawk","hazard","head","health","heart","heavy","hedgehog","height","hello","helmet","help","hen","hero","hip","hire","history","hobby","hockey","hold","hole","holiday","hollow","home","honey","hood","hope","horn","horror","horse","hospital","host","hotel","hour","hover","hub","huge","human","humble","humor","hundred","hungry","hunt","hurdle","hurry","hurt","husband","hybrid","ice","icon","idea","identify","idle","ignore","ill","illegal","illness","image","imitate","immense","immune","impact","impose","improve","impulse","inch","include","income","increase","index","indicate","indoor","industry","infant","inflict","inform","initial","inject","inmate","inner","innocent","input","inquiry","insane","insect","inside","inspire","install","intact","interest","into","invest","invite","involve","iron","island","isolate","issue","item","ivory","jacket","jaguar","jar","jazz","jealous","jeans","jelly","jewel","job","join","joke","journey","joy","judge","juice","jump","jungle","junior","junk","just","kangaroo","keen","keep","ketchup","key","kick","kid","kidney","kind","kingdom","kiss","kit","kitchen","kite","kitten","kiwi","knee","knife","knock","know","lab","label","labor","ladder","lady","lake","lamp","language","laptop","large","later","latin","laugh","laundry","lava","law","lawn","lawsuit","layer","lazy","leader","leaf","learn","leave","lecture","left","leg","legal","legend","leisure","lemon","lend","length","lens","leopard","lesson","letter","level","liberty","library","license","life","lift","light","like","limb","limit","link","lion","liquid","list","little","live","lizard","load","loan","lobster","local","lock","logic","lonely","long","loop","lottery","loud","lounge","love","loyal","lucky","luggage","lumber","lunar","lunch","luxury","lyrics","machine","mad","magic","magnet","maid","mail","main","major","make","mammal","man","manage","mandate","mango","mansion","manual","maple","marble","march","margin","marine","market","marriage","mask","mass","master","match","material","math","matrix","matter","maximum","maze","meadow","mean","measure","meat","mechanic","medal","media","melody","melt","member","memory","mention","menu","mercy","merge","merit","merry","mesh","message","metal","method","middle","midnight","milk","million","mimic","mind","minimum","minor","minute","miracle","mirror","misery","miss","mistake","mix","mixed","mixture","mobile","model","modify","mom","moment","monitor","monkey","monster","month","moon","moral","more","morning","mosquito","mother","motion","motor","mountain","mouse","move","movie","much","muffin","mule","multiply","muscle","museum","mushroom","music","must","mutual","myself","mystery","myth","naive","name","napkin","narrow","nasty","nation","nature","near","neck","need","negative","neglect","neither","nephew","nerve","nest","net","network","neutral","never","news","next","nice","night","noble","noise","nominee","noodle","normal","north","nose","notable","nothing","notice","novel","now","nuclear","number","nurse","nut","oak","obey","object","oblige","obscure","observe","obtain","obvious","occur","ocean","october","odor","off","offer","office","often","oil","okay","old","olive","olympic","omit","once","one","onion","online","only","open","opera","opinion","oppose","option","orange","orbit","orchard","order","ordinary","organ","orient","original","orphan","ostrich","other","outdoor","outer","output","outside","oval","oven","over","own","owner","oxygen","oyster","ozone","pact","paddle","page","pair","palace","palm","panda","panel","panic","panther","paper","parade","parent","park","parrot","party","pass","patch","path","patient","patrol","pattern","pause","pave","payment","peace","peanut","pear","peasant","pelican","pen","penalty","pencil","people","pepper","perfect","permit","person","pet","phone","photo","phrase","physical","piano","picnic","picture","piece","pig","pigeon","pill","pilot","pink","pioneer","pipe","pistol","pitch","pizza","place","planet","plastic","plate","play","please","pledge","pluck","plug","plunge","poem","poet","point","polar","pole","police","pond","pony","pool","popular","portion","position","possible","post","potato","pottery","poverty","powder","power","practice","praise","predict","prefer","prepare","present","pretty","prevent","price","pride","primary","print","priority","prison","private","prize","problem","process","produce","profit","program","project","promote","proof","property","prosper","protect","proud","provide","public","pudding","pull","pulp","pulse","pumpkin","punch","pupil","puppy","purchase","purity","purpose","purse","push","put","puzzle","pyramid","quality","quantum","quarter","question","quick","quit","quiz","quote","rabbit","raccoon","race","rack","radar","radio","rage","rail","rain","raise","rally","ramp","ranch","random","range","rapid","rare","rate","rather","raven","raw","razor","ready","real","reason","rebel","rebuild","recall","receive","recipe","record","recycle","reduce","reflect","reform","region","regret","regular","reject","relax","release","relief","rely","remain","remember","remind","remove","render","renew","rent","reopen","repair","repeat","replace","report","require","rescue","resemble","resist","resource","response","result","retire","retreat","return","reunion","reveal","review","reward","rhythm","rib","ribbon","rice","rich","ride","ridge","rifle","right","rigid","ring","riot","ripple","risk","ritual","rival","river","road","roast","robot","robust","rocket","romance","roof","rookie","room","rose","rotate","rough","round","route","royal","rubber","rude","rug","rule","run","runway","rural","sad","saddle","sadness","safe","sail","salad","salmon","salon","salt","salute","same","sample","sand","satisfy","satoshi","sauce","sausage","save","say","scale","scan","scare","scatter","scene","scheme","school","science","scissors","scorpion","scout","scrap","screen","script","scrub","sea","search","season","seat","second","secret","section","security","seed","seek","segment","select","sell","seminar","senior","sense","sentence","series","service","session","settle","setup","seven","shadow","shaft","shallow","share","shed","shell","sheriff","shield","shift","shine","ship","shiver","shock","shoe","shoot","shop","short","shoulder","shove","shrimp","shrug","shuffle","shy","sibling","sick","side","siege","sight","sign","silent","silk","silly","silver","similar","simple","since","sing","siren","sister","situate","six","size","skate","sketch","ski","skill","skin","skirt","skull","slab","slam","sleep","slender","slice","slide","slight","slim","slogan","slot","slow","slush","small","smart","smile","smoke","smooth","snack","snake","snap","sniff","snow","soap","soccer","social","sock","soda","soft","solar","soldier","solid","solution","solve","someone","song","soon","sorry","sort","soul","sound","soup","source","south","space","spare","spatial","spawn","speak","special","speed","spell","spend","sphere","spice","spider","spike","spin","spirit","split","sponsor","spoon","sport","spot","spray","spread","spring","spy","square","squeeze","squirrel","stable","stadium","staff","stage","stairs","stamp","stand","start","state","stay","steak","steel","stem","step","stereo","stick","still","sting","stock","stomach","stone","stool","story","stove","strategy","street","strike","strong","struggle","student","stuff","stumble","style","subject","submit","subway","success","such","sudden","suffer","sugar","suggest","suit","summer","sun","sunny","sunset","super","supply","supreme","sure","surface","surge","surprise","surround","survey","suspect","sustain","swallow","swamp","swap","swarm","swear","sweet","swim","swing","switch","sword","symbol","symptom","syrup","system","table","tackle","tag","tail","talent","talk","tank","tape","target","task","taste","tattoo","taxi","teach","team","tell","ten","tenant","tennis","tent","term","test","text","thank","that","theme","then","theory","there","they","thing","this","thought","three","thrive","throw","thumb","thunder","ticket","tide","tiger","tilt","timber","time","tiny","tip","tired","tissue","title","toast","tobacco","today","toddler","toe","together","toilet","token","tomato","tomorrow","tone","tongue","tonight","tool","tooth","top","topic","topple","torch","tornado","tortoise","toss","total","tourist","toward","tower","town","toy","track","trade","traffic","tragic","train","transfer","trap","trash","travel","tray","treat","tree","trend","trial","tribe","trick","trigger","trim","trip","trophy","trouble","truck","true","truly","trumpet","trust","truth","try","tube","tuna","tunnel","turkey","turn","turtle","twelve","twenty","twice","twin","twist","two","type","typical","ugly","umbrella","unable","unaware","uncle","uncover","under","undo","unfair","unfold","unhappy","uniform","union","unique","unit","universe","unknown","unlock","until","unusual","unveil","update","upgrade","uphold","upon","upper","upset","urban","usage","use","used","useful","useless","usual","utility","vacant","vacuum","vague","valid","valley","valve","van","vanish","vapor","various","vast","vault","vehicle","velvet","vendor","venture","venue","verb","verify","version","very","vessel","veteran","viable","vibrant","vicious","victory","video","view","village","vintage","violin","virtual","virus","visa","visit","visual","vital","vivid","vocal","voice","void","volcano","volume","vote","voyage","wage","wagon","wait","walk","wall","walnut","want","warfare","warm","warrior","wash","wasp","waste","water","wave","way","wealth","weapon","wear","weasel","weather","web","wedding","weekend","weird","welcome","well","west","wet","whale","what","wheat","wheel","when","where","whip","whisper","wide","width","wife","wild","will","win","window","wine","wing","wink","winner","winter","wire","wisdom","wise","wish","witness","wolf","woman","wonder","wood","wool","word","work","world","worry","worth","wrap","wreck","wrestle","wrist","write","wrong","yard","year","yellow","you","young","youth","zebra","zero","zone","zoo"];
+
+/* ===== THEME ENGINE ===== */
+let themeMode = localStorage.getItem('zoyra-theme') || 'auto';
+const themeBtn = document.getElementById('themeToggle');
+const themeMeta = document.getElementById('themeColorMeta');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function resolveTheme() {
+  if (themeMode === 'light') return 'light';
+  if (themeMode === 'dark') return 'dark';
+  return prefersDark.matches ? 'dark' : 'light';
 }
 
-// Load saved theme
-const savedTheme = localStorage.getItem('zoyra-theme') || 'light';
-document.documentElement.setAttribute('data-theme', savedTheme);
-document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-document.getElementById('themeColorMeta').setAttribute('content', savedTheme === 'dark' ? '#0f172a' : '#ffffff');
-
-// ===== UTILS =====
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+function applyTheme() {
+  const t = resolveTheme();
+  document.documentElement.setAttribute('data-theme', t);
+  themeMeta.setAttribute('content', t === 'dark' ? '#0a0e27' : '#dceeff');
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  document.getElementById('themeAuto').classList.toggle('active', themeMode === 'auto');
+  document.getElementById('themeLight').classList.toggle('active', themeMode === 'light');
+  document.getElementById('themeDark').classList.toggle('active', themeMode === 'dark');
 }
 
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-
-// ===== NAVIGATION =====
-function go(screenId, btn) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screenId).classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  window.scrollTo(0,0);
-  
-  if(screenId === 'contacts') renderContacts();
-  if(screenId === 'chats') renderChats();
-  if(screenId === 'calls') renderCallHistory();
+function setTheme(mode) {
+  themeMode = mode;
+  localStorage.setItem('zoyra-theme', mode);
+  applyTheme();
+  showToast(mode === 'auto' ? '🔄 Auto mode' : mode === 'light' ? '☀️ Light mode' : '🌙 Dark mode');
 }
 
-// ===== PROFILE & ID =====
-function initId() {
-  let id = localStorage.getItem('zoyra_preview_id');
-  if(!id) {
-    const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const a=new Uint32Array(12);
-    crypto.getRandomValues(a);
-    let s='';
-    for(let i=0;i<12;i++){
-      s+=alphabet[a[i]%alphabet.length];
-      if(i%4===3&&i!==11)s+='-';
-    }
-    id = 'ZY-'+s;
-    localStorage.setItem('zoyra_preview_id', id);
+themeBtn.addEventListener('click', () => {
+  const current = resolveTheme();
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+prefersDark.addEventListener('change', () => { if (themeMode === 'auto') applyTheme(); });
+applyTheme();
+
+const encStatus = document.getElementById('encStatus');
+let sentMessagesCache = {};
+function loadSentCache() { try { sentMessagesCache = JSON.parse(localStorage.getItem('zoyra_sent_cache') || '{}'); } catch(e) { sentMessagesCache = {}; } }
+function saveSentCache() { localStorage.setItem('zoyra_sent_cache', JSON.stringify(sentMessagesCache)); }
+loadSentCache();
+
+let unreadMessages = {};
+
+function arrayBufferToBase64(buffer) { let binary = ''; const bytes = new Uint8Array(buffer); for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]); return window.btoa(binary); }
+function base64ToArrayBuffer(base64) { const binary_string = window.atob(base64); const bytes = new Uint8Array(binary_string.length); for (let i = 0; i < binary_string.length; i++) bytes[i] = binary_string.charCodeAt(i); return bytes.buffer; }
+
+async function generateAndSaveKeys() {
+  if (localStorage.getItem('zoyra_private_key') && localStorage.getItem('zoyra_public_key')) {
+    encStatus.textContent = "Keys Loaded. Syncing...";
+    await uploadPublicKey();
+    checkRecoveryCode();
+    loadProfile();
+    return;
   }
-  document.getElementById('userId').textContent = id;
-  loadProfile();
+  try {
+    encStatus.textContent = "Generating secure keys...";
+    const keyPair = await window.crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+    const publicKeyJwk = await window.crypto.subtle.exportKey("jwk", keyPair.publicKey);
+    const privateKeyJwk = await window.crypto.subtle.exportKey("jwk", keyPair.privateKey);
+    localStorage.setItem('zoyra_public_key', JSON.stringify(publicKeyJwk));
+    localStorage.setItem('zoyra_private_key', JSON.stringify(privateKeyJwk));
+    encStatus.textContent = "Keys Generated. Syncing...";
+    await uploadPublicKey();
+    checkRecoveryCode();
+    loadProfile();
+  } catch (error) { console.error("Key generation failed:", error); encStatus.textContent = "Failed to generate keys"; }
 }
 
 function loadProfile() {
-  const name = localStorage.getItem('zoyra_display_name');
-  if(name) {
-    document.getElementById('profileDisplayName').textContent = name;
-    document.getElementById('profileDisplaySection').classList.remove('hidden');
-    document.getElementById('profileEditSection').classList.add('hidden');
-  } else {
-    document.getElementById('profileDisplaySection').classList.add('hidden');
-    document.getElementById('profileEditSection').classList.remove('hidden');
+  const savedName = localStorage.getItem('zoyra_display_name');
+  if (savedName) {
+    document.getElementById('profileDisplayName').textContent = savedName;
+    document.getElementById('heroName').textContent = savedName.toUpperCase();
+    document.getElementById('profileEditSection').style.display = 'none';
+    document.getElementById('profileDisplaySection').style.display = 'block';
   }
 }
 
-function saveProfile() {
-  const name = document.getElementById('displayName').value.trim();
-  if(name) {
-    localStorage.setItem('zoyra_display_name', name);
-    loadProfile();
-    showToast('Profile saved');
-  }
+function checkRecoveryCode() {
+  const hasBackup = localStorage.getItem('zoyra_has_backup');
+  document.getElementById('recoveryWarning').style.display = hasBackup ? 'none' : 'block';
+}
+
+async function deriveKeyFromWords(words) {
+  const password = words.join(' ');
+  const enc = new TextEncoder();
+  const keyMaterial = await window.crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+  return await window.crypto.subtle.deriveKey({ name: "PBKDF2", salt: enc.encode("zoyra-secure-salt-v1"), iterations: 100000, hash: "SHA-256" }, keyMaterial, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+}
+
+function generateRandomWords(count) { const words = []; for(let i=0; i<count; i++) { words.push(WORDLIST[Math.floor(Math.random() * 256)]); } return words; }
+
+async function generateBackup(wordCount) {
+  const myId = localStorage.getItem('zoyra_preview_id');
+  const privateKey = localStorage.getItem('zoyra_private_key');
+  if (!myId || !privateKey) { showToast('Keys not ready yet. Please wait.'); return; }
+  const words = generateRandomWords(wordCount);
+  const key = await deriveKeyFromWords(words);
+  const enc = new TextEncoder();
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await window.crypto.subtle.encrypt({name: "AES-GCM", iv}, key, enc.encode(privateKey));
+  await db.collection('users').doc(myId).set({ encryptedBackup: { data: arrayBufferToBase64(encrypted), iv: arrayBufferToBase64(iv) } }, {merge: true});
+  localStorage.setItem('zoyra_has_backup', 'true');
+  localStorage.setItem('zoyra_recovery_words', words.join(' '));
+  document.getElementById('recoveryCodeDisplay').textContent = words.join(' ');
+  closeModal('backupOptionsModal');
+  document.getElementById('recoveryModal').classList.add('show');
+  checkRecoveryCode();
+}
+
+function copyRecoveryCode() {
+  const code = document.getElementById('recoveryCodeDisplay').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => showToast('Recovery code copied!'));
+  else showToast('Select and copy manually.');
+}
+
+async function restoreFromCode() {
+  const userId = document.getElementById('restoreIdInput').value.trim().toUpperCase();
+  const wordsStr = document.getElementById('restoreCodeInput').value.trim().toLowerCase();
+  if (!userId || !wordsStr) { showToast('Please enter both ZOYRA ID and recovery words'); return; }
+  const words = wordsStr.split(/\s+/).filter(w => w.length > 0);
+  if (words.length !== 12 && words.length !== 24) { showToast('Code must be exactly 12 or 24 words'); return; }
+  if (!confirm('This will replace your current keys and ID. Continue?')) return;
+  try {
+    const key = await deriveKeyFromWords(words);
+    const doc = await db.collection('users').doc(userId).get();
+    if (!doc.exists || !doc.data().encryptedBackup) { showToast('No backup found for this ID. Check ID and words.'); return; }
+    const backup = doc.data().encryptedBackup;
+    const iv = base64ToArrayBuffer(backup.iv);
+    const encrypted = base64ToArrayBuffer(backup.data);
+    const decrypted = await window.crypto.subtle.decrypt({name: "AES-GCM", iv}, key, encrypted);
+    const privateKey = new TextDecoder().decode(decrypted);
+    const publicKeyJwk = doc.data().publicKey;
+    localStorage.setItem('zoyra_preview_id', userId);
+    localStorage.setItem('zoyra_private_key', privateKey);
+    localStorage.setItem('zoyra_public_key', JSON.stringify(publicKeyJwk));
+    localStorage.setItem('zoyra_has_backup', 'true');
+    closeModal('restoreModal');
+    showToast('✅ ID and keys restored successfully!');
+    setTimeout(() => location.reload(), 1500);
+  } catch (e) { console.error('Restore failed:', e); showToast('❌ Failed to restore. Check words and ID.'); }
+}
+
+window.resetKeys = async function() {
+  let resetCount = parseInt(localStorage.getItem('zoyra_reset_count') || '0');
+  if (resetCount >= 2) { showToast('⚠️ Free limit reached (2/2). Reset requires Premium.'); return; }
+  if(!confirm('Reset encryption keys? Old messages may not decrypt. Your backup will also be deleted.')) return;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  if(myId) db.collection('users').doc(myId).update({ encryptedBackup: firebase.firestore.FieldValue.delete() }).catch(()=>{});
+  localStorage.removeItem('zoyra_private_key');
+  localStorage.removeItem('zoyra_public_key');
+  localStorage.removeItem('zoyra_preview_id');
+  localStorage.removeItem('zoyra_has_backup');
+  localStorage.removeItem('zoyra_recovery_words');
+  sentMessagesCache = {};
+  saveSentCache();
+  resetCount++;
+  localStorage.setItem('zoyra_reset_count', resetCount.toString());
+  encStatus.textContent = "Resetting...";
+  await generateAndSaveKeys();
+  showToast('Keys reset successfully (' + resetCount + '/2 free resets used)');
+};
+
+async function uploadPublicKey() {
+  const myId = localStorage.getItem('zoyra_preview_id'); if (!myId) return;
+  try {
+    const publicKeyJwk = JSON.parse(localStorage.getItem('zoyra_public_key'));
+    await db.collection('users').doc(myId).set({ publicKey: publicKeyJwk, isOnline: true, lastSeen: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    encStatus.textContent = "Active & Secure 🔐";
+  } catch (error) { console.error("Key upload failed:", error); encStatus.textContent = "Network Error"; }
+}
+
+window.addEventListener('beforeunload', () => { const myId = localStorage.getItem('zoyra_preview_id'); if(myId) db.collection('users').doc(myId).update({ isOnline: false, lastSeen: firebase.firestore.FieldValue.serverTimestamp() }); });
+
+async function getPrivateKey() { const jwk = JSON.parse(localStorage.getItem('zoyra_private_key')); return await window.crypto.subtle.importKey("jwk", jwk, { name: "RSA-OAEP", hash: "SHA-256" }, true, ["decrypt"]); }
+async function getPublicKeyFromDB(targetId, maxRetries = 5) {
+  for (let i = 0; i < maxRetries; i++) { try { const doc = await db.collection('users').doc(targetId).get(); if (doc.exists && doc.data().publicKey) { const jwk = doc.data().publicKey; return await window.crypto.subtle.importKey("jwk", jwk, { name: "RSA-OAEP", hash: "SHA-256" }, true, ["encrypt"]); } } catch (e) { console.error(`Retry ${i+1} failed:`, e); } await new Promise(resolve => setTimeout(resolve, 1500)); } return null;
+}
+async function encryptMessage(text, publicKey) { const encoded = new TextEncoder().encode(text); const encrypted = await window.crypto.subtle.encrypt({ name: "RSA-OAEP" }, publicKey, encoded); return arrayBufferToBase64(encrypted); }
+async function decryptMessage(base64Cipher, privateKey) { const cipherBuffer = base64ToArrayBuffer(base64Cipher); const decrypted = await window.crypto.subtle.decrypt({ name: "RSA-OAEP" }, privateKey, cipherBuffer); return new TextDecoder().decode(decrypted); }
+
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function makeId(){ const a=new Uint32Array(12); if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for(let i=0;i<a.length;i++) a[i]=Math.random()*4294967296; let s=''; for(let i=0;i<12;i++){ s+=alphabet[a[i]%alphabet.length]; if(i%4===3&&i!==11)s+='-'; } return 'ZY-'+s; }
+function initId(){ let id=localStorage.getItem('zoyra_preview_id'); if(!id){id=makeId();localStorage.setItem('zoyra_preview_id',id)} document.getElementById('userId').textContent=id; document.getElementById('displayName').value=localStorage.getItem('zoyra_display_name')||''; }
+
+function saveProfile(){
+  const field=document.getElementById('displayName');
+  const name=field.value.trim();
+  if(!name){showToast('Please enter a display name.');field.focus();return;}
+  localStorage.setItem('zoyra_display_name',name);
+  loadProfile();
+  showToast('Profile saved.');
 }
 
 function editProfile() {
-  document.getElementById('profileEditSection').classList.remove('hidden');
+  document.getElementById('profileEditSection').style.display = 'block';
+  document.getElementById('profileDisplaySection').style.display = 'none';
   document.getElementById('displayName').value = localStorage.getItem('zoyra_display_name') || '';
 }
 
-function copyId() {
-  const id = document.getElementById('userId').textContent;
-  navigator.clipboard.writeText(id).then(() => showToast('ID copied!'));
-}
+function copyId(){ const id=document.getElementById('userId').textContent; if(navigator.clipboard) navigator.clipboard.writeText(id).then(()=>showToast('ID copied.')).catch(()=>showToast('Select and copy manually.')); else showToast('Select and copy your ID manually.'); }
 
-// ===== CONTACTS =====
-function readContacts() {
-  try { return JSON.parse(localStorage.getItem('zoyra_contacts') || '[]'); }
-  catch(e) { return []; }
-}
-
-function renderContacts() {
-  const list = document.getElementById('contactList');
-  const contacts = readContacts();
-  list.innerHTML = '';
-  
-  if(contacts.length === 0) {
-    list.innerHTML = '<div class="text-center" style="padding:40px; color:var(--text-muted);">No contacts yet</div>';
-    return;
+function go(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'chats' && !activeChatId) {
+    document.getElementById('startChatBtn').style.display = 'block';
+    document.getElementById('chatList').style.display = 'block';
+    document.getElementById('chatRoom').style.display = 'none';
   }
-  
-  contacts.forEach((c, idx) => {
-    const div = document.createElement('div');
-    div.className = 'item';
-    div.innerHTML = `
-      <div class="avatar">${(c.name || c.id).charAt(0).toUpperCase()}</div>
-      <div class="itemmain">
-        <strong>${c.name || 'ZOYRA User'}</strong>
-        <small>${c.id}</small>
-      </div>
-      <button class="btn ghost" style="padding:6px 10px; font-size:12px;" onclick="removeContact(${idx})">Remove</button>
-    `;
-    div.onclick = (e) => {
-      if(!e.target.classList.contains('btn')) openChat(c.id);
-    };
-    list.appendChild(div);
+  if (id === 'contacts') { document.getElementById('contactsFab').style.display = 'grid'; renderContacts(); }
+  else { document.getElementById('contactsFab').style.display = 'none'; }
+  if (id === 'calls') { renderCallHistory(); }
+}
+
+function showToast(message){ const el=document.getElementById('toast'); el.textContent=message;el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove('show'),3000); }
+function playNotificationSound(){ try { const audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const oscillator = audioCtx.createOscillator(); const gainNode = audioCtx.createGain(); oscillator.connect(gainNode); gainNode.connect(audioCtx.destination); oscillator.type = 'sine'; oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.15); } catch(e) {} }
+
+let ringtoneCtx = null;
+let ringtoneInterval = null;
+function startRingtone() {
+  try {
+    ringtoneCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let ringCount = 0;
+    const maxRings = 30;
+    function playRing() {
+      if (ringCount >= maxRings) { stopRingtone(); return; }
+      const osc = ringtoneCtx.createOscillator();
+      const gain = ringtoneCtx.createGain();
+      osc.connect(gain);
+      gain.connect(ringtoneCtx.destination);
+      osc.frequency.setValueAtTime(440, ringtoneCtx.currentTime);
+      osc.frequency.setValueAtTime(480, ringtoneCtx.currentTime + 0.4);
+      gain.gain.setValueAtTime(0.2, ringtoneCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ringtoneCtx.currentTime + 0.8);
+      osc.start(ringtoneCtx.currentTime);
+      osc.stop(ringtoneCtx.currentTime + 0.8);
+      ringCount++;
+    }
+    playRing();
+    ringtoneInterval = setInterval(playRing, 1500);
+  } catch(e) { console.error('Ringtone error:', e); }
+}
+function stopRingtone() {
+  if (ringtoneInterval) { clearInterval(ringtoneInterval); ringtoneInterval = null; }
+  if (ringtoneCtx) { ringtoneCtx.close().catch(()=>{}); ringtoneCtx = null; }
+}
+
+function readContacts(){ try{const v=JSON.parse(localStorage.getItem('zoyra_contacts')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];} }
+
+function makeAvatar(text, index) {
+  const av=document.createElement('div');av.className='avatar r'+(index%5);av.textContent=(text||'?').slice(0,1).toUpperCase();return av;
+}
+
+function renderContacts(){
+  const list=document.getElementById('contactList');if(!list)return; const contacts=readContacts();list.replaceChildren();
+  if(contacts.length===0){ const empty=document.createElement('div');empty.className='empty'; empty.innerHTML='<div class="symbol">👥</div><strong>No contacts added</strong><p>Tap + to add your first contact.</p>'; list.appendChild(empty);return; }
+  contacts.forEach((contact,index)=>{
+    const row=document.createElement('div');row.className='item';
+    const avatar=makeAvatar(contact.name||contact.id,index);
+    const main=document.createElement('div');main.className='itemmain';
+    const strong=document.createElement('strong');strong.textContent=contact.name||'ZOYRA contact';
+    const small=document.createElement('small');small.textContent=contact.id;
+    main.append(strong,small);
+    row.addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') return; openChatFromContacts(contact.id); });
+    const remove=document.createElement('button');remove.className='btn ghost';remove.textContent='Remove';remove.style.padding='8px 10px';remove.style.fontSize='12px';
+    remove.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      if(confirm(`Are you sure you want to remove "${contact.name || contact.id}" from your contacts?`)) {
+        const c=readContacts();c.splice(index,1);localStorage.setItem('zoyra_contacts',JSON.stringify(c));renderContacts();showToast('Contact removed.');
+      }
+    });
+    row.append(avatar,main,remove);list.appendChild(row);
   });
-}
-
-function removeContact(idx) {
-  if(confirm('Remove this contact?')) {
-    const contacts = readContacts();
-    contacts.splice(idx, 1);
-    localStorage.setItem('zoyra_contacts', JSON.stringify(contacts));
-    renderContacts();
-    showToast('Contact removed');
-  }
 }
 
 function showAddContactModal() {
@@ -495,137 +700,564 @@ function showAddContactModal() {
 function addContactFromModal() {
   const id = document.getElementById('modalContactId').value.trim().toUpperCase();
   const name = document.getElementById('modalContactName').value.trim();
-  
-  if(!/^ZY-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) {
-    showToast('Invalid ID format'); return;
-  }
-  
-  const contacts = readContacts();
-  if(contacts.some(c => c.id === id)) {
-    showToast('Already in contacts'); return;
-  }
-  
-  contacts.push({id, name});
-  localStorage.setItem('zoyra_contacts', JSON.stringify(contacts));
+  if(!/^ZY-(?:[A-HJ-NP-Z2-9]{4}-){2}[A-HJ-NP-Z2-9]{4}$/.test(id)){showToast('Enter ID in format ZY-XXXX-XXXX-XXXX.');return;}
+  if(id===localStorage.getItem('zoyra_preview_id')){showToast('You cannot add your own ID.');return;}
+  const contacts=readContacts(); if(contacts.some(c=>c.id===id)){showToast('ID already in contacts.');return;}
+  contacts.push({id,name}); localStorage.setItem('zoyra_contacts',JSON.stringify(contacts));
   closeModal('addContactModal');
   renderContacts();
-  showToast('Contact added');
+  showToast('Contact saved.');
 }
 
-// ===== CHATS =====
-function renderChats() {
-  const list = document.getElementById('chatList');
-  const contacts = readContacts();
-  list.innerHTML = '';
-  
-  if(contacts.length === 0) {
-    list.innerHTML = '<div class="text-center" style="padding:40px; color:var(--text-muted);">No chats yet. Add a contact to start!</div>';
-    return;
-  }
-  
-  contacts.forEach(c => {
-    const div = document.createElement('div');
-    div.className = 'item';
-    div.innerHTML = `
-      <div class="avatar">${(c.name || c.id).charAt(0).toUpperCase()}</div>
-      <div class="itemmain">
-        <strong>${c.name || 'ZOYRA User'}</strong>
-        <small>Tap to chat</small>
-      </div>
-    `;
-    div.onclick = () => openChat(c.id);
-    list.appendChild(div);
+function openChatFromContacts(contactId) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('chats').classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-screen="chats"]').classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('contactsFab').style.display = 'none';
+  openChat(contactId);
+}
+
+function getChatId(id1,id2){return [id1,id2].sort().join('|');}
+let activeChatId=null; let unsubscribeMessages=null; let unsubscribeTyping=null; let unsubscribeStatus=null; let unsubscribeInbox=null; let lastMsgCount = 0;
+
+function listenForInbox() {
+  if(unsubscribeInbox) unsubscribeInbox();
+  const myId = localStorage.getItem('zoyra_preview_id');
+  if(!myId) return;
+  const inboxRef = db.collection('users').doc(myId).collection('inbox').orderBy('timestamp','desc');
+  unsubscribeInbox = inboxRef.onSnapshot(async (snapshot) => {
+    const requestsList = document.getElementById('requestsList');
+    const requestsSection = document.getElementById('requestsSection');
+    const requestsCount = document.getElementById('requestsCount');
+    const navBadge = document.getElementById('navBadge');
+    const contacts = readContacts();
+    let requestCount = 0;
+    requestsList.replaceChildren();
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const reqId = doc.id;
+      const senderId = data.senderId;
+      const isSavedContact = contacts.some(c => c.id === senderId);
+      if (isSavedContact) {
+        if (activeChatId !== senderId) { playNotificationSound(); showToast(`New message from ${data.senderName || senderId}`); unreadMessages[senderId] = (unreadMessages[senderId] || 0) + 1; renderChats(); }
+        db.collection('users').doc(myId).collection('inbox').doc(reqId).delete().catch(e => console.error(e));
+        return;
+      }
+      requestCount++;
+      const item = document.createElement('div');
+      item.className = 'request-item';
+      const avatar = makeAvatar(data.senderName || senderId, requestCount);
+      const info = document.createElement('div');
+      info.className = 'req-info';
+      const nameEl = document.createElement('strong');
+      nameEl.textContent = data.senderName || 'Unknown';
+      const idEl = document.createElement('small');
+      idEl.textContent = senderId;
+      info.append(nameEl, idEl);
+      const actions = document.createElement('div');
+      actions.className = 'request-actions';
+      const acceptBtn = document.createElement('button');
+      acceptBtn.className = 'req-accept';
+      acceptBtn.textContent = '✓ Accept';
+      acceptBtn.onclick = () => acceptRequest(senderId, data.senderName, data.chatId, reqId);
+      const blockBtn = document.createElement('button');
+      blockBtn.className = 'req-block';
+      blockBtn.textContent = '✕ Block';
+      blockBtn.onclick = () => blockRequest(reqId, senderId);
+      actions.append(acceptBtn, blockBtn);
+      item.append(avatar, info, actions);
+      requestsList.appendChild(item);
+    });
+    if (requestCount > 0) { requestsSection.style.display = 'block'; requestsCount.textContent = `${requestCount} new`; navBadge.textContent = requestCount; navBadge.style.display = 'block'; }
+    else { requestsSection.style.display = 'none'; navBadge.style.display = 'none'; }
   });
 }
 
-let activeChatId = null;
-
-function openChat(id) {
-  activeChatId = id;
-  const contact = readContacts().find(c => c.id === id);
-  document.getElementById('chatTitle').textContent = contact.name || 'ZOYRA User';
-  document.getElementById('chatSubtitle').textContent = id;
-  document.getElementById('chatAvatar').textContent = (contact.name || id).charAt(0).toUpperCase();
-  document.getElementById('chatRoom').classList.remove('hidden');
-  document.getElementById('messageInput').focus();
-  renderMessages();
+async function acceptRequest(senderId, senderName, chatId, reqId) {
+  const myId = localStorage.getItem('zoyra_preview_id');
+  const contacts = readContacts();
+  if(!contacts.some(c => c.id === senderId)) { contacts.push({ id: senderId, name: senderName || '' }); localStorage.setItem('zoyra_contacts', JSON.stringify(contacts)); }
+  await db.collection('users').doc(myId).collection('inbox').doc(reqId).delete();
+  showToast('Contact accepted! Opening chat...');
+  renderContacts();
+  renderChats();
+  openChat(senderId);
 }
 
-function closeChat() {
-  activeChatId = null;
-  document.getElementById('chatRoom').classList.add('hidden');
+async function blockRequest(reqId, senderId) {
+  const myId = localStorage.getItem('zoyra_preview_id');
+  if(!confirm(`Block messages from ${senderId}?`)) return;
+  const blocked = JSON.parse(localStorage.getItem('zoyra_blocked') || '[]');
+  if(!blocked.includes(senderId)) { blocked.push(senderId); localStorage.setItem('zoyra_blocked', JSON.stringify(blocked)); }
+  await db.collection('users').doc(myId).collection('inbox').doc(reqId).delete();
+  showToast('User blocked.');
 }
 
-function startChat() {
-  const id = prompt('Enter ZOYRA ID:');
-  if(id) {
-    const clean = id.trim().toUpperCase();
-    const contacts = readContacts();
-    if(!contacts.some(c => c.id === clean)) {
-      contacts.push({id: clean, name: ''});
-      localStorage.setItem('zoyra_contacts', JSON.stringify(contacts));
-    }
-    openChat(clean);
+function renderChats(){
+  const list=document.getElementById('chatList');if(!list)return; const contacts=readContacts();list.replaceChildren();
+  if(contacts.length===0){ const empty=document.createElement('div');empty.className='empty'; empty.innerHTML='<div class="symbol">💬</div><strong>No conversations yet</strong><p>Add a contact or accept a request.</p>'; list.appendChild(empty);return; }
+  contacts.forEach((c,idx)=>{
+    const row=document.createElement('div');row.className='item';
+    const av=makeAvatar(c.name||c.id,idx);
+    const main=document.createElement('div');main.className='itemmain';
+    const topRow = document.createElement('div');
+    topRow.style.display = 'flex'; topRow.style.justifyContent = 'space-between'; topRow.style.alignItems = 'center';
+    const name=document.createElement('strong');name.textContent=c.name||c.id;
+    if(unreadMessages[c.id] && unreadMessages[c.id] > 0) {
+      const badge = document.createElement('span');
+      badge.textContent = unreadMessages[c.id];
+      badge.style.cssText = 'background:var(--danger);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:bold;';
+      topRow.append(name, badge);
+    } else { topRow.appendChild(name); }
+    const preview=document.createElement('small');preview.textContent='Tap to open chat';
+    main.append(topRow, preview);
+    row.append(av,main);
+    row.addEventListener('click',()=>openChat(c.id));list.appendChild(row);
+  });
+}
+
+function startChat(){ const id=prompt('Enter the ZOYRA ID of the person you want to chat with:'); if(!id)return; const clean=id.trim().toUpperCase(); if(!/^ZY-(?:[A-HJ-NP-Z2-9]{4}-){2}[A-HJ-NP-Z2-9]{4}$/.test(clean)){showToast('Invalid ID format.');return;} const contacts=readContacts(); if(!contacts.some(c=>c.id===clean)){ contacts.push({id:clean,name:''}); localStorage.setItem('zoyra_contacts',JSON.stringify(contacts)); renderContacts(); } openChat(clean); }
+
+function openChat(id){
+  const contact=readContacts().find(c=>c.id===id);if(!contact){showToast('Contact not found.');return;}
+  activeChatId=id; lastMsgCount = 0;
+  unreadMessages[id] = 0;
+  renderChats();
+  document.getElementById('chatList').style.display = 'none';
+  document.getElementById('startChatBtn').style.display = 'none';
+  document.getElementById('chatRoom').style.display='block';
+  document.getElementById('chatTitle').textContent=contact.name||'ZOYRA contact'; document.getElementById('chatSubtitle').textContent=id;
+  document.getElementById('chatAvatar').textContent=(contact.name||id).slice(0,1).toUpperCase();
+  document.getElementById('messageInput').value=''; renderMessages(); listenForTyping(); listenForStatus(); document.getElementById('messageInput').focus();
+}
+
+function closeChat(){
+  activeChatId=null;
+  document.getElementById('chatRoom').style.display='none';
+  document.getElementById('chatList').style.display = 'block';
+  document.getElementById('startChatBtn').style.display = 'block';
+  if(unsubscribeMessages){unsubscribeMessages();unsubscribeMessages=null;}
+  if(unsubscribeTyping){unsubscribeTyping();unsubscribeTyping=null;}
+  if(unsubscribeStatus){unsubscribeStatus();unsubscribeStatus=null;}
+  document.getElementById('typingIndicator').style.display='none';
+  renderChats();
+}
+
+function showChatMenu() { document.getElementById('chatMenuModal').classList.add('show'); }
+
+async function deleteCurrentChat() {
+  if (!activeChatId) return;
+  if (!confirm(`Delete entire chat with ${activeChatId}? This cannot be undone.`)) return;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  const chatId = getChatId(myId, activeChatId);
+  try {
+    const snapshot = await db.collection('chats').doc(chatId).collection('messages').get();
+    const batch = db.batch();
+    snapshot.forEach(doc => { batch.delete(doc.ref); });
+    await batch.commit();
+    sentMessagesCache = {};
+    saveSentCache();
+    showToast('Chat deleted.');
+    closeChat();
+  } catch (e) { console.error(e); showToast('Failed to delete chat.'); }
+}
+
+function blockCurrentContact() {
+  if (!activeChatId) return;
+  if (!confirm(`Block ${activeChatId}? You will no longer receive messages from them.`)) return;
+  const blocked = JSON.parse(localStorage.getItem('zoyra_blocked') || '[]');
+  if(!blocked.includes(activeChatId)) { blocked.push(activeChatId); localStorage.setItem('zoyra_blocked', JSON.stringify(blocked)); }
+  showToast('User blocked.');
+  closeChat();
+}
+
+function listenForStatus() { if(unsubscribeStatus) unsubscribeStatus(); unsubscribeStatus = db.collection('users').doc(activeChatId).onSnapshot(doc => { if(doc.exists && doc.data().isOnline) { document.getElementById('chatOnlineDot').style.display='block'; document.getElementById('chatSubtitle').textContent = 'Online'; } else { document.getElementById('chatOnlineDot').style.display='none'; document.getElementById('chatSubtitle').textContent = 'Last seen recently'; } }); }
+function listenForTyping() {
+  if(unsubscribeTyping) unsubscribeTyping(); const myId = localStorage.getItem('zoyra_preview_id'); const chatId = getChatId(myId, activeChatId);
+  const typingRef = db.collection('chats').doc(chatId).collection('typing').doc(activeChatId);
+  unsubscribeTyping = typingRef.onSnapshot(doc => { if(doc.exists && doc.data().isTyping) { document.getElementById('typingIndicator').style.display='block'; } else { document.getElementById('typingIndicator').style.display='none'; } });
+}
+let typingTimeout;
+document.getElementById('messageInput').addEventListener('input', () => {
+  if(!activeChatId) return; const myId = localStorage.getItem('zoyra_preview_id'); const chatId = getChatId(myId, activeChatId);
+  const typingRef = db.collection('chats').doc(chatId).collection('typing').doc(myId);
+  typingRef.set({ isTyping: true, timestamp: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  clearTimeout(typingTimeout); typingTimeout = setTimeout(() => { typingRef.set({ isTyping: false }); }, 2000);
+});
+
+async function renderMessages(){
+  if(!activeChatId)return; if(unsubscribeMessages){unsubscribeMessages();} const box=document.getElementById('messageList');box.replaceChildren();
+  const myId=localStorage.getItem('zoyra_preview_id'); const chatId=getChatId(myId,activeChatId);
+  const q = db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp','asc'); const myPrivateKey = await getPrivateKey();
+  unsubscribeMessages = q.onSnapshot(async (snapshot)=>{
+    box.replaceChildren(); if(snapshot.empty){ const empty=document.createElement('div');empty.className='empty';empty.textContent='No messages yet. Say hi! 👋';box.appendChild(empty); lastMsgCount = 0; return; }
+    if(!snapshot.empty && snapshot.size > lastMsgCount && lastMsgCount !== 0) { const lastDoc = snapshot.docs[snapshot.docs.length - 1]; if(lastDoc.data().senderId !== myId) playNotificationSound(); }
+    lastMsgCount = snapshot.size;
+    for (const doc of snapshot.docs) {
+      const m = doc.data(); const msgId = doc.id; const isMine = m.senderId === myId; const msg = document.createElement('div'); msg.className = 'msg ' + (isMine ? 'mine' : 'theirs'); const body = document.createElement('div');
+      if (isMine && sentMessagesCache[msgId]) { body.textContent = sentMessagesCache[msgId]; } else if (m.isEncrypted && m.text) { try { const decryptedText = await decryptMessage(m.text, myPrivateKey); body.textContent = decryptedText; } catch (err) { body.textContent = '[Decryption Failed]'; } } else { body.textContent = '[Blocked: Unencrypted]'; }
+      msg.appendChild(body);
+      const meta=document.createElement('div');meta.className='msg-meta';
+      const stamp=document.createElement('span');stamp.className='msg-time';
+      if(m.timestamp && m.timestamp.toDate) stamp.textContent=new Date(m.timestamp.toDate()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      else stamp.textContent='sending...';
+      if (isMine) {
+        const ticks = document.createElement('span');
+        const status = m.status || 'sent';
+        ticks.className = 'msg-ticks ' + status;
+        ticks.textContent = (status === 'read' || status === 'delivered') ? '✓✓' : '✓';
+        meta.appendChild(stamp);
+        meta.appendChild(ticks);
+      } else { meta.appendChild(stamp); }
+      if(isMine){ const delBtn=document.createElement('button');delBtn.className='msg-del';delBtn.innerHTML='🗑️'; delBtn.addEventListener('click',()=>deleteMessage(chatId, msgId)); meta.appendChild(delBtn); }
+      msg.appendChild(meta);box.appendChild(msg);
+    } box.scrollTop=box.scrollHeight;
+  },(err)=>{ console.error(err); });
+}
+window.deleteMessage = function(chatId, msgId) { if(!confirm('Delete this message?')) return; db.collection('chats').doc(chatId).collection('messages').doc(msgId).delete().then(()=> { delete sentMessagesCache[msgId]; saveSentCache(); showToast('Message deleted.'); }).catch((e)=> showToast('Failed to delete.')); };
+
+async function sendMessage(){
+  if(!activeChatId)return; const input=document.getElementById('messageInput'); const text=input.value.trim(); if(!text){showToast('Write a message first.');return;}
+  const myId=localStorage.getItem('zoyra_preview_id'); const chatId=getChatId(myId,activeChatId);
+  db.collection('chats').doc(chatId).collection('typing').doc(myId).set({ isTyping: false });
+  showToast('Fetching key & Encrypting... 🔒');
+  try {
+    const friendPublicKey = await getPublicKeyFromDB(activeChatId, 5); if (!friendPublicKey) { showToast('❌ Friend\'s key not found! Ask them to open the app.'); return; }
+    const encryptedText = await encryptMessage(text, friendPublicKey);
+    const docRef = await db.collection('chats').doc(chatId).collection('messages').add({ text: encryptedText, isEncrypted: true, senderId: myId, status: 'sent', timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    sentMessagesCache[docRef.id] = text; saveSentCache();
+    const myName = localStorage.getItem('zoyra_display_name') || 'Anonymous';
+    await db.collection('users').doc(activeChatId).collection('inbox').doc(docRef.id).set({ chatId: chatId, senderId: myId, senderName: myName, text: encryptedText, isEncrypted: true, status: 'sent', timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    showToast('Sent securely! 🔐'); input.value='';
+  } catch(e) { console.error(e); showToast('Failed to send.'); }
+}
+document.getElementById('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+
+let localStream, remoteStream, peerConnection;
+const servers = { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+  { urls: 'stun:stun2.l.google.com:19302' }
+]};
+let callListener = null; let callTimerInterval; let callStartTime = 0; let currentCallType = 'video';
+let pendingIncomingCall = null;
+let callPollingInterval = null;
+let wakeLock = null;
+let currentFacingMode = 'user';
+let isSpeakerOn = false;
+
+async function requestWakeLock() {
+  try { if ('wakeLock' in navigator) { wakeLock = await navigator.wakeLock.request('screen'); } } catch (err) { console.log('Wake Lock not supported'); }
+}
+function releaseWakeLock() {
+  if (wakeLock !== null) { wakeLock.release().then(() => { wakeLock = null; }).catch(()=>{}); }
+}
+
+async function toggleSpeaker() {
+  isSpeakerOn = !isSpeakerOn;
+  const btn = document.getElementById('speakerBtn');
+  btn.textContent = isSpeakerOn ? '🔈' : '🔊';
+  btn.classList.toggle('active-toggle', isSpeakerOn);
+  showToast(isSpeakerOn ? '🔊 Speaker Mode' : '🔈 Earpiece Mode');
+}
+
+async function flipCamera() {
+  if (!localStream || !peerConnection) { showToast("Call not active"); return; }
+  currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+  try {
+    const oldVideoTrack = localStream.getVideoTracks()[0];
+    if (oldVideoTrack) { oldVideoTrack.stop(); localStream.removeTrack(oldVideoTrack); }
+    const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode }, audio: false });
+    const newVideoTrack = newStream.getVideoTracks()[0];
+    const sender = peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+    if (sender) { await sender.replaceTrack(newVideoTrack); }
+    localStream.addTrack(newVideoTrack);
+    document.getElementById('localVideo').srcObject = localStream;
+    showToast(currentFacingMode === 'user' ? '📷 Front Camera' : '📷 Back Camera');
+  } catch (err) {
+    console.error('Flip camera failed:', err);
+    showToast('Flip failed');
+    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
   }
 }
 
-async function sendMessage() {
-  if(!activeChatId) return;
-  const input = document.getElementById('messageInput');
-  const text = input.value.trim();
-  if(!text) return;
-  
-  // For demo purposes, just show locally (real encryption logic from v1.4 goes here)
-  const list = document.getElementById('messageList');
-  const div = document.createElement('div');
-  div.className = 'msg mine';
-  div.innerHTML = `${text}<div class="msg-meta">Just now ✓</div>`;
-  list.appendChild(div);
-  list.scrollTop = list.scrollHeight;
-  input.value = '';
-  
-  showToast('Message sent (Demo)');
+async function startCall(type = 'video') {
+  if (!activeChatId) return;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  const chatId = getChatId(myId, activeChatId);
+  const contact = readContacts().find(c=>c.id===activeChatId);
+  document.getElementById('callAvatar').textContent = (contact?.name || activeChatId).slice(0,1).toUpperCase();
+  currentCallType = type;
+  currentFacingMode = 'user';
+  isSpeakerOn = false;
+  try {
+    showToast(`Requesting ${type === 'audio' ? 'Microphone' : 'Camera & Mic'}...`);
+    localStream = await navigator.mediaDevices.getUserMedia(type === 'audio' ? { audio: true } : { video: { facingMode: 'user' }, audio: true });
+    document.getElementById('localVideo').style.display = type === 'audio' ? 'none' : 'block';
+    document.getElementById('flipBtn').style.display = type === 'audio' ? 'none' : 'grid';
+    document.getElementById('speakerBtn').style.display = type === 'audio' ? 'grid' : 'none';
+    document.getElementById('localVideo').srcObject = localStream;
+    document.getElementById('callOverlay').style.display = 'flex';
+    document.getElementById('callControlsIncoming').style.display = 'none';
+    document.getElementById('callControlsActive').style.display = 'flex';
+    document.getElementById('callStatusText').textContent = 'Calling...';
+    callStartTime = Date.now();
+    startCallTimer();
+    requestWakeLock();
+    peerConnection = new RTCPeerConnection(servers);
+    localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+    peerConnection.onicecandidate = event => { if (event.candidate) { db.collection('calls').doc(chatId).collection('ice').add({ candidate: event.candidate.toJSON(), sender: myId, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); } };
+    peerConnection.ontrack = event => { document.getElementById('remoteVideo').srcObject = event.streams[0]; document.getElementById('callStatusText').textContent = 'Connected'; };
+    const offer = await peerConnection.createOffer();
+    await peerConnection.setLocalDescription(offer);
+    await db.collection('calls').doc(chatId).set({ offer: { type: offer.type, sdp: offer.sdp }, caller: myId, callee: activeChatId, callType: type, status: 'offering', handled: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    callListener = db.collection('calls').doc(chatId).onSnapshot(async doc => {
+      const data = doc.data();
+      if (data && data.status === 'answering' && data.answer && !peerConnection.currentRemoteDescription) { await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer)); }
+      if (data && data.status === 'ended') { endCallUI(); }
+    });
+    db.collection('calls').doc(chatId).collection('ice').onSnapshot(snapshot => {
+      snapshot.docChanges().forEach(change => { if (change.type === 'added') { const data = change.doc.data(); if (data.sender !== myId) { peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(e => console.error(e)); } } });
+    });
+    setTimeout(() => { if (peerConnection && document.getElementById('callStatusText').textContent === 'Calling...') { showToast('No answer. Call cancelled.'); endCall(); } }, 45000);
+  } catch (err) { console.error(err); showToast('Camera/Mic access denied or error.'); endCallUI(); }
 }
 
-function renderMessages() {
-  const list = document.getElementById('messageList');
-  list.innerHTML = '<div class="text-center" style="color:var(--text-muted); padding:20px;">Start of conversation</div>';
+function listenForIncomingCalls() {
+  const myId = localStorage.getItem('zoyra_preview_id');
+  if (!myId) return;
+  db.collection('calls').where('callee', '==', myId).where('status', '==', 'offering').onSnapshot(snapshot => {
+    snapshot.docChanges().forEach(change => {
+      if (change.type === 'added') {
+        const callData = change.doc.data();
+        if (!callData.handled) { handleIncomingCall(change.doc.id, callData); change.doc.ref.update({ handled: true }).catch(()=>{}); }
+      }
+    });
+  });
+  callPollingInterval = setInterval(async () => {
+    try {
+      const snapshot = await db.collection('calls').where('callee', '==', myId).where('status', '==', 'offering').get();
+      snapshot.forEach(doc => { const data = doc.data(); if (!data.handled && !pendingIncomingCall) { handleIncomingCall(doc.id, data); doc.ref.update({ handled: true }).catch(()=>{}); } });
+    } catch(e) { console.error('Polling error:', e); }
+  }, 3000);
 }
 
-// ===== CALLS (Simplified UI) =====
+function handleIncomingCall(chatId, callData) {
+  if (pendingIncomingCall) return;
+  const callerId = callData.caller;
+  const callType = callData.callType || 'video';
+  const contact = readContacts().find(c=>c.id===callerId);
+  const callerName = contact?.name || callerId;
+  pendingIncomingCall = { chatId, callData, callerId, callType, callerName };
+  document.getElementById('callAvatar').textContent = callerName.slice(0,1).toUpperCase();
+  document.getElementById('callStatusText').textContent = `${callType === 'audio' ? 'Audio' : 'Video'} Call from ${callerName}`;
+  document.getElementById('callControlsIncoming').style.display = 'flex';
+  document.getElementById('callControlsActive').style.display = 'none';
+  document.getElementById('callOverlay').style.display = 'flex';
+  startRingtone();
+  setTimeout(() => { if (pendingIncomingCall && pendingIncomingCall.chatId === chatId) { rejectIncomingCall(); } }, 30000);
+}
+
+function acceptIncomingCall() {
+  if (!pendingIncomingCall) return;
+  stopRingtone();
+  const { chatId, callData, callerId, callType } = pendingIncomingCall;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  activeChatId = callerId;
+  currentCallType = callType;
+  currentFacingMode = 'user';
+  isSpeakerOn = false;
+  document.getElementById('callControlsIncoming').style.display = 'none';
+  document.getElementById('callControlsActive').style.display = 'flex';
+  document.getElementById('callStatusText').textContent = 'Connecting...';
+  callStartTime = Date.now();
+  startCallTimer();
+  requestWakeLock();
+  navigator.mediaDevices.getUserMedia(callType === 'audio' ? { audio: true } : { video: { facingMode: 'user' }, audio: true })
+    .then(stream => {
+      localStream = stream;
+      document.getElementById('localVideo').style.display = callType === 'audio' ? 'none' : 'block';
+      document.getElementById('flipBtn').style.display = callType === 'audio' ? 'none' : 'grid';
+      document.getElementById('speakerBtn').style.display = callType === 'audio' ? 'grid' : 'none';
+      document.getElementById('localVideo').srcObject = localStream;
+      peerConnection = new RTCPeerConnection(servers);
+      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+      peerConnection.onicecandidate = event => { if (event.candidate) { db.collection('calls').doc(chatId).collection('ice').add({ candidate: event.candidate.toJSON(), sender: myId, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); } };
+      peerConnection.ontrack = event => { document.getElementById('remoteVideo').srcObject = event.streams[0]; document.getElementById('callStatusText').textContent = 'Connected'; };
+      peerConnection.setRemoteDescription(new RTCSessionDescription(callData.offer))
+        .then(() => { return peerConnection.createAnswer(); })
+        .then((answer) => { return peerConnection.setLocalDescription(answer).then(() => { return db.collection('calls').doc(chatId).update({ answer: { type: answer.type, sdp: answer.sdp }, status: 'answering' }); }); })
+        .catch(err => { console.error(err); endCallUI(); });
+      callListener = db.collection('calls').doc(chatId).onSnapshot(doc => { if (doc.data().status === 'ended') endCallUI(); });
+      db.collection('calls').doc(chatId).collection('ice').onSnapshot(snapshot => { snapshot.docChanges().forEach(change => { if (change.type === 'added') { const data = change.doc.data(); if (data.sender !== myId) { peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(e => console.error(e)); } } }); });
+      pendingIncomingCall = null;
+    })
+    .catch(err => { console.error(err); showToast('Camera/Mic access denied'); endCallUI(); });
+}
+
+function rejectIncomingCall() {
+  if (!pendingIncomingCall) return;
+  stopRingtone();
+  const { chatId, callerId, callType } = pendingIncomingCall;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  db.collection('calls').doc(chatId).update({ status: 'ended' }).catch(()=>{});
+  saveCallHistory(callerId, callType, 'missed', 0, myId);
+  saveCallHistory(myId, callType, 'missed', 0, callerId);
+  pendingIncomingCall = null;
+  endCallUI();
+}
+
+function startCallTimer() { let seconds = 0; const timerEl = document.getElementById('callTimer'); clearInterval(callTimerInterval); callTimerInterval = setInterval(() => { seconds++; const m = Math.floor(seconds / 60).toString().padStart(2, '0'); const s = (seconds % 60).toString().padStart(2, '0'); timerEl.textContent = `${m}:${s}`; }, 1000); }
+function toggleMute() { if (localStream) { const audioTrack = localStream.getAudioTracks()[0]; if (audioTrack) { audioTrack.enabled = !audioTrack.enabled; const btn = document.getElementById('muteBtn'); btn.textContent = audioTrack.enabled ? '🎤' : '🔇'; btn.classList.toggle('active-toggle', !audioTrack.enabled); showToast(audioTrack.enabled ? 'Unmuted' : 'Muted'); } } }
+function endCall() {
+  const myId = localStorage.getItem('zoyra_preview_id');
+  const chatId = activeChatId ? getChatId(myId, activeChatId) : null;
+  if (chatId) { db.collection('calls').doc(chatId).update({ status: 'ended' }).catch(e=>{}); db.collection('calls').doc(chatId).collection('ice').get().then(snap => { snap.forEach(doc => doc.ref.delete()); }); }
+  const duration = Math.floor((Date.now() - callStartTime) / 1000);
+  if (activeChatId) { saveCallHistory(myId, currentCallType, 'outgoing', duration, activeChatId); saveCallHistory(activeChatId, currentCallType, 'incoming', duration, myId); }
+  endCallUI();
+}
+function endCallUI() {
+  stopRingtone();
+  clearInterval(callTimerInterval);
+  releaseWakeLock();
+  if (peerConnection) peerConnection.close();
+  if (localStream) localStream.getTracks().forEach(track => track.stop());
+  if (callListener) callListener();
+  document.getElementById('callOverlay').style.display = 'none';
+  document.getElementById('remoteVideo').srcObject = null;
+  document.getElementById('localVideo').srcObject = null;
+  document.getElementById('localVideo').style.display = 'none';
+  document.getElementById('flipBtn').style.display = 'none';
+  document.getElementById('speakerBtn').style.display = 'none';
+  document.getElementById('callTimer').textContent = '00:00';
+  document.getElementById('muteBtn').textContent = '🎤';
+  document.getElementById('muteBtn').classList.remove('active-toggle');
+  document.getElementById('speakerBtn').textContent = '🔊';
+  document.getElementById('speakerBtn').classList.remove('active-toggle');
+  peerConnection = null;
+  localStream = null;
+  currentFacingMode = 'user';
+  isSpeakerOn = false;
+  showToast('Call Ended');
+}
+
+async function saveCallHistory(userId, callType, callStatus, duration, contactId) {
+  const contact = readContacts().find(c => c.id === contactId);
+  const contactName = contact?.name || contactId;
+  try { await db.collection('users').doc(userId).collection('callHistory').add({ contactId: contactId, contactName: contactName, callType: callType, callStatus: callStatus, duration: duration, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); } catch(e) { console.error('Failed to save call history:', e); }
+}
+
+let selectedCallHistory = null;
+let selectedCallDocId = null;
+
 function renderCallHistory() {
   const list = document.getElementById('callHistoryList');
-  list.innerHTML = '<div class="text-center" style="padding:40px; color:var(--text-muted);">No call history</div>';
+  if (!list) return;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  if (!myId) return;
+  list.innerHTML = '';
+  db.collection('users').doc(myId).collection('callHistory').orderBy('timestamp', 'desc').limit(20).get().then(snapshot => {
+    if (snapshot.empty) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '<div class="symbol">📞</div><strong>No call history</strong><p>Your recent calls will appear here.</p>'; list.appendChild(empty); return; }
+    let idx = 0;
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const item = document.createElement('div');
+      item.className = 'call-history-item';
+      item.onclick = () => showCallActionMenu(doc.id, data.contactId, data.contactName, data.callType);
+      const avatar = makeAvatar(data.contactName || data.contactId, idx); idx++;
+      const info = document.createElement('div');
+      info.className = 'call-info-text';
+      const name = document.createElement('strong');
+      name.textContent = data.contactName || data.contactId;
+      const details = document.createElement('small');
+      const typeIcon = data.callType === 'audio' ? '📞' : '📹';
+      const statusText = data.callStatus === 'incoming' ? 'Incoming' : data.callStatus === 'outgoing' ? 'Outgoing' : 'Missed';
+      const durationText = data.duration > 0 ? ` ${Math.floor(data.duration/60)}:${(data.duration%60).toString().padStart(2,'0')}` : '';
+      details.textContent = `${typeIcon} ${statusText}${durationText}`;
+      info.append(name, details);
+      const icon = document.createElement('div');
+      icon.className = `call-icon ${data.callStatus}`;
+      icon.textContent = data.callStatus === 'incoming' ? '↙' : data.callStatus === 'outgoing' ? '↗' : '✕';
+      item.append(avatar, info, icon);
+      list.appendChild(item);
+    });
+  }).catch(err => { console.error('Failed to load call history:', err); });
 }
 
-let callTimerInterval;
-function startCall(type) {
-  if(!activeChatId) { showToast('Open a chat first'); return; }
-  document.getElementById('callOverlay').style.display = 'flex';
-  document.getElementById('flipBtn').style.display = type === 'video' ? 'grid' : 'none';
-  
-  let seconds = 0;
-  callTimerInterval = setInterval(() => {
-    seconds++;
-    const m = Math.floor(seconds/60).toString().padStart(2,'0');
-    const s = (seconds%60).toString().padStart(2,'0');
-    document.getElementById('callTimer').textContent = `${m}:${s}`;
-  }, 1000);
+function showCallActionMenu(docId, contactId, contactName, callType) {
+  selectedCallDocId = docId;
+  selectedCallHistory = { contactId, contactName, callType };
+  document.getElementById('callActionTitle').textContent = contactName || contactId;
+  document.getElementById('callActionSubtitle').textContent = contactId;
+  document.getElementById('callActionModal').classList.add('show');
 }
 
-function endCall() {
-  clearInterval(callTimerInterval);
-  document.getElementById('callOverlay').style.display = 'none';
-  document.getElementById('callTimer').textContent = '00:00';
-  showToast('Call ended');
+function callBackFromHistory() {
+  if (!selectedCallHistory) return;
+  closeModal('callActionModal');
+  const contacts = readContacts();
+  if (!contacts.some(c => c.id === selectedCallHistory.contactId)) { contacts.push({ id: selectedCallHistory.contactId, name: selectedCallHistory.contactName }); localStorage.setItem('zoyra_contacts', JSON.stringify(contacts)); }
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('chats').classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-screen="chats"]').classList.add('active');
+  openChat(selectedCallHistory.contactId);
+  setTimeout(() => { startCall(selectedCallHistory.callType || 'video'); }, 500);
 }
 
-function toggleMute() { showToast('Mute toggled'); }
-function flipCamera() { showToast('Camera flipped'); }
+function openChatFromHistory() {
+  if (!selectedCallHistory) return;
+  closeModal('callActionModal');
+  const contacts = readContacts();
+  if (!contacts.some(c => c.id === selectedCallHistory.contactId)) { contacts.push({ id: selectedCallHistory.contactId, name: selectedCallHistory.contactName }); localStorage.setItem('zoyra_contacts', JSON.stringify(contacts)); }
+  openChatFromContacts(selectedCallHistory.contactId);
+}
 
-// ===== INIT =====
-initId();
-document.getElementById('encStatus').textContent = 'Active & Secure';
+function viewContactFromHistory() {
+  if (!selectedCallHistory) return;
+  closeModal('callActionModal');
+  showToast(`Contact: ${selectedCallHistory.contactName || 'Unknown'}\nID: ${selectedCallHistory.contactId}`);
+}
+
+function removeCallRecord() {
+  if (!selectedCallDocId) { closeModal('callActionModal'); return; }
+  if (!confirm('Delete this call record from history?')) return;
+  const myId = localStorage.getItem('zoyra_preview_id');
+  db.collection('users').doc(myId).collection('callHistory').doc(selectedCallDocId).delete().then(() => { showToast('Call record deleted.'); closeModal('callActionModal'); renderCallHistory(); }).catch(err => { console.error(err); showToast('Failed to delete.'); });
+}
+
+function showBackupOptions() {
+  if (!localStorage.getItem('zoyra_private_key')) { showToast('Keys not ready yet.'); return; }
+  const existingWords = localStorage.getItem('zoyra_recovery_words');
+  if (existingWords) {
+    document.getElementById('recoveryCodeDisplay').textContent = existingWords;
+    document.getElementById('recoveryModalText').textContent = 'This is your existing recovery code. Keep it safe.';
+    document.getElementById('recoveryModal').classList.add('show');
+  } else {
+    document.getElementById('recoveryModalText').textContent = 'Write these words down in order and keep them safe.';
+    document.getElementById('backupOptionsModal').classList.add('show');
+  }
+}
+
+function showRestoreModal() {
+  document.getElementById('restoreIdInput').value = localStorage.getItem('zoyra_preview_id') || '';
+  document.getElementById('restoreCodeInput').value = '';
+  document.getElementById('restoreModal').classList.add('show');
+}
+
+async function shareApp() {
+  const shareData = { title: 'ZOYRA - Private Chat', text: 'Check out ZOYRA — a private encrypted chat app with no phone number required!', url: 'https://zoya992.github.io/ZOYRA_App/' };
+  if (navigator.share) { try { await navigator.share(shareData); } catch (err) { console.error('Share failed:', err); } }
+  else { if (navigator.clipboard) { navigator.clipboard.writeText(shareData.url).then(() => { showToast('Link copied! Share it with your friends.'); }); } else { showToast('Copy this link: ' + shareData.url); } }
+}
+
+function closeModal(modalId) { document.getElementById(modalId).classList.remove('show'); }
+
+initId(); renderContacts(); renderChats(); generateAndSaveKeys();
+setTimeout(() => { listenForIncomingCalls(); listenForInbox(); }, 2000);
 </script>
 </body>
 </html>
